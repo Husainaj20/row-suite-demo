@@ -6464,8 +6464,17 @@ body #appHeader{position:fixed;inset:0 0 auto;width:100%;box-sizing:border-box}
 #workspaceMain .nested-request-tab{padding:4px 6px;font-size:12px}
 #workspaceMain .request-details .info-grid,#workspaceMain .request-details .paired-row{display:block}
 }
+</style><style>
+#row-suite-navigation{display:flex;flex:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;
+box-sizing:border-box;margin:0;padding:0 4px;background:#edf4f8;border-bottom:1px solid #cbdce6}
+#row-suite-navigation a{display:inline-flex;align-items:center;padding:0 8px;min-height:32px;
+font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:none;color:#174864}
+#row-suite-navigation a:hover,#row-suite-navigation a:focus-visible{text-decoration:underline;background:#dcebf3}
+#row-suite-navigation a:focus-visible{outline:2px solid #075885;outline-offset:-2px}
+@media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
+@media print{#row-suite-navigation{display:none!important}}
 </style></head>
-<body>
+<body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav>
     <!-- App Header — persistent branding + navigation bar -->
     <header class="app-header" id="appHeader">
         <div class="app-header-brand">
