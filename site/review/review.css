@@ -41,6 +41,10 @@ figcaption { display: flex; flex-wrap: wrap; gap: .2rem .6rem; justify-content: 
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 0; padding-left: 0; list-style: none; gap: .85rem; counter-reset: walkthrough; }
 .steps li { counter-increment: walkthrough; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
 .steps h3::before { content: counter(walkthrough) "."; margin-right: .42rem; color: var(--accent); }
+.roadmap { margin: 0; padding-left: 2.3rem; max-width: 78ch; }
+.roadmap li { padding: .8rem .7rem; border-bottom: 1px solid var(--line); }
+.roadmap li::marker { color: var(--accent); font-weight: 750; }
+.roadmap p { color: var(--muted); margin-top: .25rem; }
 .links { margin-top: .9rem; font-weight: 650; gap: .3rem .8rem; }
 .callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.25rem; background: var(--surface); border-left: 3px solid var(--accent); padding: .95rem 1.2rem; margin-top: 1rem; border-radius: 0 6px 6px 0; }
 .callout > div { flex: 1 1 28rem; }
