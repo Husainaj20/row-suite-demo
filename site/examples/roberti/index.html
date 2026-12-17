@@ -2241,7 +2241,21 @@ font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:non
 @media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
 @media print{#row-suite-navigation{display:none!important}}
 </style></head>
-<body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/roberti">Roberti</a></nav><a class="skip" href="#main">Skip to content</a><div id="app"></div>
+<body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/roberti">Roberti</a></nav><script>(() => {
+const links = Array.from(document.getElementById("row-suite-navigation").children);
+window.addEventListener("click", event => {
+  if (links.includes(event.target) && ["../../review/#apps", "../../#/apps", "../../#/s/roberti"].includes(event.target.getAttribute("href")))
+    event.stopPropagation();
+}, true);
+})();</script><script>window.addEventListener("click", event => {
+  if (!event.target.closest('a.skip[href="#main"]')) return;
+  const main = document.querySelector("main#main");
+  if (!main) return;
+  event.preventDefault();
+  event.stopPropagation();
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:"start"});
+}, true);</script><a class="skip" href="#main">Skip to content</a><div id="app"></div>
 <script>
 /* Civic UI 1.4 — framework-free, data-source-independent components. */
 (function(root){

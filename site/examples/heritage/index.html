@@ -596,7 +596,13 @@ font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:non
 @media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
 @media print{#row-suite-navigation{display:none!important}}
 </style><style>@media screen{body{display:flex;flex-direction:column}body>#root{height:auto;flex:1;min-height:0}}</style></head>
-  <body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav>
+  <body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav><script>(() => {
+const links = Array.from(document.getElementById("row-suite-navigation").children);
+window.addEventListener("click", event => {
+  if (links.includes(event.target) && ["../../review/#apps", "../../#/apps", "../../#/s/excess-land"].includes(event.target.getAttribute("href")))
+    event.stopPropagation();
+}, true);
+})();</script>
     <div id="root"></div>
   <style>
 #review-clearance-pdf{box-sizing:border-box;padding:0;border:1px solid #c6d5de;border-radius:12px;width:min(700px,96vw);max-width:96vw;max-height:94dvh;background:white;color:#12384e;font:15px/1.45 "Segoe UI",Arial,sans-serif;box-shadow:0 15px 55px #0003;overflow-y:auto;overscroll-behavior:contain}

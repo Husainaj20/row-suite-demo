@@ -163,7 +163,13 @@ font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:non
 #row-suite-navigation a:focus-visible{outline:2px solid #075885;outline-offset:-2px}
 @media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
 @media print{#row-suite-navigation{display:none!important}}
-</style><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav><div class="app-shell"><aside id="sidebar" aria-label="Workspace navigation"></aside><main><div id="utility"></div><div id="screen"></div></main></div>
+</style><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav><script>(() => {
+const links = Array.from(document.getElementById("row-suite-navigation").children);
+window.addEventListener("click", event => {
+  if (links.includes(event.target) && ["../../review/#apps", "../../#/apps", "../../#/s/excess-land"].includes(event.target.getAttribute("href")))
+    event.stopPropagation();
+}, true);
+})();</script><div class="app-shell"><aside id="sidebar" aria-label="Workspace navigation"></aside><main><div id="utility"></div><div id="screen"></div></main></div>
 <footer><span>Local example · Changes and attachments last for this page session.</span><button id="restart">Restart example</button></footer><div role="status" class="sr" id="announce"></div>
 <article id="paper"><p class="kicker">DISTRICT 7 · SUPERVISOR DISCUSSION</p><h1>One parcel, two sections,<br>one traceable response</h1><p>When Excess Land needs Engineering to identify retained access, both teams should be able to see the same request, the map version it concerns and who acts next.</p><div class="flow"><span class="stage">Corridor improvement</span> → <span class="stage">Arroyo Vista remnant</span> → <span class="stage">Engineering response</span> → <span class="stage">Excess review</span></div>
 <h2>Walk the fictional case</h2><ol><li>From My work, open Excess Land. Select Arroyo Vista remnant in Disposals, then open Requests. The property, request and documents follow the selected disposal.</li><li>Open the Engineering task. Inspect the sample map note, then publish the response. It becomes available to Excess Land immediately in this demo.</li><li>Open Excess Land. Read the response and record a review for this parcel. Intake, clearance and sale decisions retain their own requirements.</li><li>Revise the map in Engineering. Excess Land can see the previous review and the need for a new response on the changed map.</li></ol>

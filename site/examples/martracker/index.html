@@ -229,7 +229,13 @@ font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:non
 #row-suite-navigation a:focus-visible{outline:2px solid #075885;outline-offset:-2px}
 @media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
 @media print{#row-suite-navigation{display:none!important}}
-</style></head><body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/property-management">Property Management</a></nav><a class="skip" href="#content">Skip to workspace</a><div id="app"><p class="loading">Opening your maintenance workspace…</p></div><dialog id="dialog"><header><h2 id="dialog-title"></h2><button type="button" data-action="close" aria-label="Close dialog" class="icon-button">✕</button></header><div id="dialog-body"></div></dialog><div id="toast" role="status"></div><noscript>This interactive preview requires JavaScript.</noscript><script>// The preview never reads host storage or opens external workspaces.
+</style></head><body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/property-management">Property Management</a></nav><script>(() => {
+const links = Array.from(document.getElementById("row-suite-navigation").children);
+window.addEventListener("click", event => {
+  if (links.includes(event.target) && ["../../review/#apps", "../../#/apps", "../../#/s/property-management"].includes(event.target.getAttribute("href")))
+    event.stopPropagation();
+}, true);
+})();</script><a class="skip" href="#content">Skip to workspace</a><div id="app"><p class="loading">Opening your maintenance workspace…</p></div><dialog id="dialog"><header><h2 id="dialog-title"></h2><button type="button" data-action="close" aria-label="Close dialog" class="icon-button">✕</button></header><div id="dialog-body"></div></dialog><div id="toast" role="status"></div><noscript>This interactive preview requires JavaScript.</noscript><script>// The preview never reads host storage or opens external workspaces.
 for(const key of ['localStorage','sessionStorage']){
   const values=new Map();
   Object.defineProperty(window,key,{value:{

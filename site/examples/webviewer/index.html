@@ -6473,8 +6473,17 @@ font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:non
 #row-suite-navigation a:focus-visible{outline:2px solid #075885;outline-offset:-2px}
 @media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
 @media print{#row-suite-navigation{display:none!important}}
-</style></head>
-<body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav>
+</style><style>@media screen{
+body #appHeader{top:33px}
+body #sidebar~.main-content{top:calc(33px + var(--app-header-height));height:calc(100dvh - 33px - var(--app-header-height))}
+}</style></head>
+<body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/excess-land">Excess Land</a></nav><script>(() => {
+const links = Array.from(document.getElementById("row-suite-navigation").children);
+window.addEventListener("click", event => {
+  if (links.includes(event.target) && ["../../review/#apps", "../../#/apps", "../../#/s/excess-land"].includes(event.target.getAttribute("href")))
+    event.stopPropagation();
+}, true);
+})();</script>
     <!-- App Header — persistent branding + navigation bar -->
     <header class="app-header" id="appHeader">
         <div class="app-header-brand">
