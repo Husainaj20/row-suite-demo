@@ -71,8 +71,21 @@ window.RobertiWorkspaceReports=(()=>{
       loadTimeoutMs:180000, perform:(name,parameter)=>perform(name,parameter,runtime),
       cancelLoad:()=>cancelLoad(runtime), get connected(){return connected;}
     };
+    // The standalone fictional review may load the report library over a slow
+    // connection. Do not offer tab actions before their handlers are installed.
+    const previewTabs = window.ROBERTI_NEXT_FIXTURE && document.querySelector('script[src$="/row-suite-demo/examples/roberti/preview/testing/testing.js"]')
+      ? Array.from(root.querySelectorAll('.portfolio-report-tabs button')) : [];
+    for (const tab of previewTabs) {
+      tab.disabled = true;
+      tab.setAttribute('aria-busy', 'true');
+    }
     loadLibrary().then(module=>{
-      if (valid(runtime)) module.mountPropertyReport(context);
+      if (!valid(runtime)) return;
+      module.mountPropertyReport(context);
+      for (const tab of previewTabs) {
+        tab.disabled = false;
+        tab.removeAttribute('aria-busy');
+      }
     }).catch(()=>{
       if (!valid(runtime)) return;
       const banner=root.querySelector('#messageBanner');
