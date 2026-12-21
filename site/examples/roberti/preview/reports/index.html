@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src 'self' blob: data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Roberti · Property reports</title>
+  <link rel="icon" href="data:,">
+  
+  <link rel="stylesheet" href="/row-suite-demo/examples/roberti/reports/src/styles.css">
+<link rel="stylesheet" href="/row-suite-demo/examples/roberti/ui/tokens.css"><link rel="stylesheet" href="/row-suite-demo/examples/roberti/ui/components.css"><link rel="stylesheet" href="/row-suite-demo/examples/roberti/reports/next-report.css"><link rel="stylesheet" href="/row-suite-demo/examples/roberti/ui/dropdown.css"><script defer src="/row-suite-demo/examples/roberti/ui/dropdown.js"></script></head>
+<body class="browser-reports">
+  <a class="skip-link" href="#main">Skip to records</a>
+  <header class="app-header">
+    <a class="brand" href="#main" aria-label="Roberti property reports"><span class="brand-mark" data-icon="buildings"></span><strong>Roberti</strong></a>
+    <a class="button subtle workspace-return" id="workspaceReturn" href="/row-suite-demo/examples/roberti/#home">Go back to workspace</a><span class="header-divider"></span><span class="app-name">Property reports</span>
+    <div class="header-tools">
+      <span class="connection" id="connectionStatus" role="status"><span class="status-dot"></span><span id="connectionText">Not connected</span></span>
+      <button id="refreshBtn" class="button subtle"><span data-icon="arrow-clockwise"></span><span class="refresh-label">Refresh</span></button>
+      <fieldset class="theme-switch" aria-label="Appearance">
+        <legend class="sr-only">Appearance</legend>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        <label><input type="radio" name="theme" value="system"><span>System</span></label>
+      </fieldset>
+      <label class="mobile-theme"><span class="sr-only">Appearance</span><select id="mobileTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+    </div>
+  </header>
+  <div class="app-layout">
+    <aside class="filter-panel" id="filterPanel" aria-labelledby="filterTitle">
+      <div class="filter-heading"><h2 id="filterTitle">Filters</h2><button class="text-button" id="resetBtn">Reset</button><button class="icon-button filter-close" id="filterClose" aria-label="Close filters"><span data-icon="x"></span></button></div>
+      <p class="filter-hint">Choose any combination. Empty groups include all records.</p>
+      <div class="filter-scroll" id="filterControls"></div>
+      <div class="filter-actions"><p id="filterDraftStatus" class="filter-draft-status" role="status">Filters are up to date</p><button class="button primary" id="applyBtn">Apply filters</button></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><div class="title-line"><h1>Property reports</h1><span class="sample-badge" id="sampleBadge" hidden>Sample data</span></div><p>Review parcels, track sales, and prepare reports.</p></div><button class="button primary export-main" id="exportBtn"><span data-icon="download-simple"></span><span>Export report</span></button></div>
+      <div class="message-banner" id="messageBanner" role="status" hidden></div>
+      <section class="summary-strip" aria-label="Filtered record totals">
+        <div class="metric"><span>Parcels</span><strong id="sd_filteredCount">0</strong><small id="sd_filteredMeta">No data loaded</small></div>
+        <div class="metric"><span>Total units</span><strong id="sd_unitsTotal">0</strong><small id="sd_unitsMeta">Across filtered parcels</small></div>
+        <div class="metric"><span>Appraised value</span><strong id="sd_appraisedSum">$0</strong><small id="sd_appraisedMeta">Across filtered parcels</small></div>
+        <div class="metric"><span>In escrow</span><strong id="sd_openEscrows">0</strong><small id="sd_openEscrowsMeta">Across filtered parcels</small></div>
+      </section>
+      <div class="view-tabs" role="tablist" aria-label="Report view"><button id="recordsTab" role="tab" aria-selected="true" aria-controls="recordsView">Records</button><button id="summaryTab" role="tab" aria-selected="false" aria-controls="summaryView" tabindex="-1">City summary</button></div>
+      <div class="toolbar">
+        <div class="search-box"><span data-icon="magnifying-glass"></span><label for="q" class="sr-only">Search records</label><input id="q" type="search" placeholder="Search parcels, addresses, or buyers…" autocomplete="off"><button id="searchFieldsBtn" class="search-fields" aria-label="Choose fields to search">Fields</button></div>
+        <div class="table-tools"><button id="filtersBtn" class="button filters-button" aria-expanded="false" aria-controls="filterPanel"><span data-icon="sliders-horizontal"></span><span>Filters</span><span id="filterCount" class="count-badge" hidden></span></button><button id="columnsBtn" class="button"><span data-icon="columns"></span><span>Columns</span></button><label class="sort-label"><span class="sr-only">Sort records</span><select id="sort"><option value="cityAsc">City: A–Z</option><option value="cityDesc">City: Z–A</option><option value="dateDesc">Date: newest</option><option value="dateAsc">Date: oldest</option></select></label><button id="mobileExportBtn" class="button mobile-export" aria-label="Export report"><span data-icon="download-simple"></span></button></div>
+      </div>
+      <div id="activeFilters" class="active-filters" aria-label="Applied filters"></div>
+      <div class="record-meta"><span id="countPill">0 parcels</span><span id="selectedPill"></span></div>
+      <section id="recordsView" role="tabpanel" aria-labelledby="recordsTab">
+        <div id="recordsSurface"></div>
+        <nav id="pagination" class="pagination" aria-label="Record pages"></nav>
+      </section>
+      <section id="summaryView" role="tabpanel" aria-labelledby="summaryTab" hidden></section>
+      <div class="save-bar" id="saveBar" aria-live="polite" hidden><div class="save-description"><strong id="saveTitle">Unsaved changes</strong><p id="saveDetail"></p><small id="saveError"></small></div><div class="save-actions"><button id="discardBtn" class="button">Discard</button><button id="saveBtn" class="button primary">Save to FileMaker</button></div></div>
+      <footer class="page-footer"><span id="refreshTime">Waiting for FileMaker data</span><span id="draftHint"></span></footer>
+    </main>
+  </div>
+  <div class="filter-backdrop" id="filterBackdrop" hidden></div>
+  <dialog id="appDialog" class="app-dialog" aria-labelledby="dialogTitle"><div class="dialog-heading"><div><h2 id="dialogTitle"></h2><p id="dialogSubtitle"></p></div><button id="dialogClose" class="icon-button" aria-label="Close dialog"><span data-icon="x"></span></button></div><div id="dialogBody"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/row-suite-demo/examples/roberti/ui/core.js"></script><script src="/row-suite-demo/examples/roberti/preview/report-host.js"></script><script src="/row-suite-demo/examples/roberti/reports/vendor/exceljs-4.3.0.min.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/icons.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/model.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/app-new.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/buyers.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/filemaker.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/workspace-report-writer.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/report-navigation.js"></script>
+  <script src="/row-suite-demo/examples/roberti/reports/src/ui.js"></script>
+<script src="/row-suite-demo/examples/roberti/vendor/reports/fflate.min.js"></script><script src="/row-suite-demo/examples/roberti/reports/report-kit.js"></script><script src="/row-suite-demo/examples/roberti/reports/report-model.js"></script><script src="/row-suite-demo/examples/roberti/reports/report-workbook.js"></script><script src="/row-suite-demo/examples/roberti/report-export.js"></script></body>
+</html>

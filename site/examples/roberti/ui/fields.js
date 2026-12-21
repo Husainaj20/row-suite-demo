@@ -1,0 +1,30 @@
+(function(UI){
+ 'use strict';
+ UI.Select=({name,id,value='',options=[],label,disabled=false,required=false,attributes={},wide=false})=>{
+  const values=options.map(o=>typeof o==='object'?o:{value:o,label:o}),known=values.some(o=>String(o.value)===String(value));
+  const choices=known||value===''?values:[{value,label:String(value)+' (current value)'},...values];
+  const control=`<select ${UI.attributes({...attributes,name,id,class:'ui-control '+(attributes.class||''),disabled,required,'aria-label':attributes['aria-label']||label})}>${choices.map(o=>`<option value="${UI.escape(o.value)}" ${String(o.value)===String(value)?'selected':''} ${o.disabled?'disabled':''}>${UI.escape(o.label)}</option>`).join('')}</select>`;
+  return label?`<label class="ui-field ${wide?'ui-field--wide':''}"><span>${UI.escape(label)}</span>${control}</label>`:control;
+ };
+ UI.Field=({name,id,type='text',label,value='',required=false,disabled=false,readOnly=false,error='',description='',options,attributes={},wide=false})=>{
+  if(options)return UI.Select({name,id,value,label,required,disabled:disabled||readOnly,options,attributes,wide});
+  const attrs=UI.attributes({...attributes,name,id,class:'ui-control '+(attributes.class||''),required,disabled,readonly:readOnly,'aria-invalid':error?'true':null,'aria-describedby':error&&id?id+'-error':null});
+  const control=type==='textarea'?`<textarea ${attrs}>${UI.escape(value)}</textarea>`:`<input ${attrs} type="${UI.escape(type)}" value="${UI.escape(value)}">`;
+  return label?`<label class="ui-field ${wide?'ui-field--wide':''}"><span>${UI.escape(label)}</span>${control}${description?`<small>${UI.escape(description)}</small>`:''}${error?`<small class="ui-field-error" id="${UI.escape(id||name)}-error">${UI.escape(error)}</small>`:''}</label>`:control;
+ };
+ UI.Checkbox=({name,value='1',checked=false,label,disabled=false,attributes={}})=>`<label class="ui-checkbox"><input ${UI.attributes({...attributes,class:'ui-check',type:'checkbox',name,value,checked,disabled})}>${UI.escape(label)}</label>`;
+ UI.SchemaForm=({id,schema,values={},submitLabel='Save',errorId='formError',cancelAction='close-dialog',capabilities={},attributes={},afterFields='',saveOptions={},scrollable=false})=>`<form ${UI.attributes({...attributes,id})}>${scrollable?'<div class="ui-form-scroll">':''}<div class="ui-form-grid">${schema.map(group=>`<fieldset class="ui-form-section"><legend>${UI.escape(group.label)}</legend><div class="ui-form-grid">${group.fields.map(field=>UI.Field({...field,value:values[field.name]??'',readOnly:field.readOnly||!!field.capability&&capabilities[field.capability]!==true})).join('')}</div></fieldset>`).join('')}</div>${afterFields}${scrollable?'</div>':''}<p id="${UI.escape(errorId)}" class="ui-field-error" role="alert"></p>${UI.SaveBar({label:submitLabel,cancelAction,...saveOptions})}</form>`;
+ UI.MultiSelect=({label,name,options=[],values=[]})=>`<details class="ui-menu ui-multiselect" data-ui-dropdown><summary class="ui-dropdown-trigger">${UI.escape(label)}${values.length?` <span class="ui-counter">${values.length}</span>`:''}</summary><fieldset class="ui-menu-panel"><legend class="ui-sr-only">${UI.escape(label)}</legend>${options.map(o=>UI.Checkbox({name,value:o.value,label:o.label,checked:values.map(String).includes(String(o.value))})).join('')}</fieldset></details>`;
+ UI.SearchableSelect=({id,label,value='',options=[]})=>`<div class="ui-searchable" data-ui-searchable="${UI.escape(id)}"><label for="${UI.escape(id)}">${UI.escape(label)}</label><input class="ui-control" id="${UI.escape(id)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${UI.escape(id)}-options" autocomplete="off" value="${UI.escape(options.find(o=>String(o.value)===String(value))?.label||'')}"><input type="hidden" name="${UI.escape(id)}" value="${UI.escape(value)}"><ul class="ui-dropdown-panel" role="listbox" id="${UI.escape(id)}-options" hidden>${options.map((o,i)=>`<li id="${UI.escape(id)}-option-${i}" role="option" aria-selected="${String(o.value)===String(value)}" data-value="${UI.escape(o.value)}">${UI.escape(o.label)}</li>`).join('')}</ul></div>`;
+ UI.bindSearchableSelect=(root,onChange)=>{
+  const input=root.querySelector('[role=combobox]'),hidden=root.querySelector('input[type=hidden]'),list=root.querySelector('[role=listbox]');let active=-1,revision=0;
+  function show(open){list.hidden=!open;input.setAttribute('aria-expanded',String(open));if(!open)input.removeAttribute('aria-activedescendant');}
+  function options(){return [...list.children].filter(o=>!o.hidden);}
+  function choose(option){if(!option)return;hidden.value=option.dataset.value;input.value=option.textContent;list.querySelectorAll('[role=option]').forEach(o=>o.setAttribute('aria-selected',String(o===option)));show(false);onChange?.(hidden.value);}
+  input.addEventListener('input',()=>{const term=input.value.toLocaleLowerCase('en-US');[...list.children].forEach(o=>o.hidden=!o.textContent.toLocaleLowerCase('en-US').includes(term));active=-1;show(true);});
+  input.addEventListener('keydown',e=>{const rows=options();if(e.key==='Escape'){show(false);return;}if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();show(true);active=(active+(e.key==='ArrowDown'?1:-1)+rows.length)%Math.max(1,rows.length);rows.forEach((o,i)=>o.classList.toggle('ui-highlighted',i===active));if(rows[active])input.setAttribute('aria-activedescendant',rows[active].id);}if(e.key==='Enter'&&!list.hidden){e.preventDefault();choose(rows[active]||rows[0]);}});
+  list.addEventListener('click',e=>choose(e.target.closest('[role=option]')));
+  root.addEventListener('focusout',()=>setTimeout(()=>{if(!root.contains(document.activeElement))show(false);},0));
+  return {beginOptions(){return ++revision;},setOptions(token,values){if(token!==revision)return false;const current=hidden.value;list.innerHTML=values.map((o,i)=>`<li role="option" id="${input.id}-option-${i}" data-value="${UI.escape(o.value)}" aria-selected="${String(o.value)===current}">${UI.escape(o.label)}</li>`).join('');return true;},invalidate(){revision++;show(false);}};
+ };
+})(globalThis.CivicUI);

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src 'self' blob: data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Records Workspace · Motion playground</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/row-suite-demo/examples/roberti/ui/tokens.css"><link rel="stylesheet" href="../workspace.css"><link rel="stylesheet" href="playground.css"><link rel="stylesheet" href="/row-suite-demo/examples/roberti/ui/dropdown.css"><script defer src="/row-suite-demo/examples/roberti/ui/dropdown.js"></script></head>
+<body>
+<header class="top"><div class="identity"><h1>Records Workspace</h1><span>Fictional demo data</span></div>
+<nav aria-label="Workspace controls"><a href="/row-suite-demo/examples/roberti/?view=mockup">Roberti feature mockup</a><div class="segmented"><button data-mode="standard">Standard</button><button data-mode="workspace">Workspace</button></div><button id="add-view">＋ Add to workspace</button><button id="settings">Motion settings</button><button id="reset">Reset layout</button><button id="inspector-toggle" aria-controls="inspector" aria-expanded="true">Playground</button></nav></header>
+<main><aside class="rail"><h2>Records</h2><div id="records"></div></aside>
+<section class="desk" aria-label="Task workspace"><div id="surface"></div><footer><div id="dock" aria-label="Open tasks"></div></footer></section>
+<aside id="inspector" aria-label="Motion playground"><h2>Motion playground</h2>
+<label>Test window<select id="target"><option value="detail">Record detail</option><option value="document">Document preview</option><option value="notes">Notes</option><option value="review">Review</option></select></label>
+<h3>Window controls</h3><div class="grid" id="window-controls"></div>
+<h3>Elastic scrolling</h3><div class="grid"><button data-test="top">Top rebound</button><button data-test="bottom">Bottom rebound</button></div>
+<h3>Screen navigation</h3><div class="grid"><button data-test="forward">Forward</button><button data-test="back">Back</button><button data-test="expand">Expand / collapse</button></div>
+<h3>Motion settings</h3><label>Intensity<select id="preset"><option value="none">Off</option><option value="subtle">Subtle</option><option selected value="macos-balanced">Balanced</option><option value="expressive">Expressive</option></select></label>
+<label class="check"><input id="reduced" type="checkbox">Simulate reduced motion</label>
+<h3>Diagnostics</h3><dl id="diagnostics"><dt>Window</dt><dd id="event">Ready</dd><dt>Boundary</dt><dd id="edge">None</dd><dt>Displacement</dt><dd id="displacement">0 px</dd><dt>Velocity</dt><dd id="velocity">0 px/s</dd><dt>Spring</dt><dd id="phase">Idle</dd></dl>
+</aside></main>
+<dialog id="view-picker" class="cw-picker" aria-labelledby="picker-heading"><div data-picker-handle><h2 id="picker-heading">Add to workspace</h2><button data-dismiss-picker aria-label="Close picker">×</button></div><label>Record<select id="picker-record"></select></label><label>Open as<select id="picker-placement"><option value="side">Side panel</option><option value="floating">Movable window</option><option value="browser">Browser window</option></select></label><div id="picker-views"></div></dialog>
+<dialog id="preferences"><form method="dialog"><h2>Motion settings</h2><p>Adjust the current preset and test the result in the workspace.</p><div id="sliders"></div><label class="check"><input type="checkbox" id="dark">Dark appearance</label><div class="dialog-actions"><button type="button" id="defaults">Preset defaults</button><button class="primary">Done</button></div></form></dialog>
+<script src="../dist/motion.js"></script><script src="../dist/workspace.js"></script><script src="playground.js"></script>
+</body></html>

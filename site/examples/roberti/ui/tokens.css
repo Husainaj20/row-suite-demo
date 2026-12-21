@@ -1,0 +1,21 @@
+:root{--ui-font:"DM Sans","Segoe UI",Arial,sans-serif;--ui-text:#101d38;--ui-muted:#526079;--ui-blue:#0066ef;--ui-line:#d9e0eb;--ui-surface:#fff;--ui-soft:#f3f7fc;--ui-selected:#e6f0ff;--ui-radius:6px;--ui-control-height:40px;--ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-5:24px;--ui-space-6:32px;--ui-focus:2px solid var(--ui-blue);--ui-danger:#a62435;--ui-shadow:0 15px 45px #13233c24}
+
+:root {
+  color-scheme: light;
+  --ui-canvas: #f6f8fa;
+  --ui-elevated: var(--ui-surface);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ui-canvas: #18181a;
+  --ui-surface: #222224;
+  --ui-soft: #2c2c2e;
+  --ui-elevated: #343436;
+  --ui-text: #f5f5f7;
+  --ui-muted: #b7b7be;
+  --ui-blue: #78b5ff;
+  --ui-line: #454548;
+  --ui-selected: #263d58;
+  --ui-danger: #ff9caa;
+  --ui-shadow: 0 16px 48px #0008;
+}

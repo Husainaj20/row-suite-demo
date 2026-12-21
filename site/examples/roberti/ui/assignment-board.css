@@ -1,0 +1,21 @@
+.assignment-board{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,3.2fr);gap:16px;align-items:start}
+.assignment-card{background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:10px;padding:16px;min-width:0}
+.assignment-card h2{font-size:1.15rem;margin:0}
+.assignment-card p{margin:4px 0 8px}
+.assignment-directory{display:grid;gap:5px;margin-top:12px;max-height:60vh;overflow:auto;padding:2px}
+.assignment-directory button{display:flex;justify-content:space-between;gap:8px;text-align:left}
+.assignment-directory button[aria-pressed=true]{background:var(--ui-selected);border-color:var(--ui-blue)}
+.assignment-toolbar,.assignment-batch,.assignment-actions{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+.assignment-toolbar{justify-content:space-between;align-items:center}
+.assignment-toolbar input{width:min(14rem,100%)}
+.assignment-toolbar label,.assignment-batch label{display:grid;gap:4px;max-width:100%}
+.assignment-batch{align-items:center;background:var(--ui-soft);border-radius:7px;padding:12px;margin-top:14px}
+.assignment-batch strong{margin-right:auto}
+.assignment-actions{justify-content:flex-end;align-items:center;margin-top:12px}
+.assignment-card td small{display:block;color:var(--ui-muted)}
+.assignment-card .ui-table-wrap{margin-top:10px;overflow:auto}
+.assignment-card .ui-table{min-width:0;width:100%}
+.assignment-card .ui-table td{overflow-wrap:anywhere}
+.assignment-card .assignment-status:empty{margin:0}
+.assignment-card details{margin-top:12px}
+@media(max-width:760px){.assignment-board{grid-template-columns:minmax(0,1fr)}.assignment-directory{max-height:15rem}}

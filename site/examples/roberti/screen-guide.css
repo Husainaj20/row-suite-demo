@@ -1,0 +1,10 @@
+.guide-link{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;border:1px solid var(--ui-line);border-radius:6px;background:var(--ui-surface);color:var(--ui-text);padding:.48rem .7rem;font:inherit;font-size:.86rem;cursor:pointer}
+.guide-link span{color:var(--ui-blue);font-size:1.2em}
+.guide-link:hover,.guide-link[aria-expanded=true]{background:var(--ui-selected);color:var(--ui-blue)}
+.next-app .guide-section-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.guide-section-actions .guide-link{border:0;color:var(--ui-blue);padding:5px 7px}
+@media(min-width:1200px){.next-app.guide-docked .ui-workspace-shell{grid-template-columns:210px minmax(0,1fr) clamp(300px,25vw,405px)}
+  .guide-docked #screenGuide[open]{display:block;position:sticky;inset:0 auto auto;align-self:start;width:100%;margin:0;max-height:100dvh;border:0;border-left:1px solid var(--ui-line);border-radius:0}}
+@media(max-width:600px){.next-app .ui-top-actions .guide-link{font-size:11px;padding:6px;line-height:1.25}.ui-top-actions .guide-link span{display:none}.guide-head{gap:6px}.guide-head .guide-link{font-size:11px}}
+
+.next-field-card[tabindex="-1"]:focus{outline:2px solid var(--ui-blue);outline-offset:-2px}

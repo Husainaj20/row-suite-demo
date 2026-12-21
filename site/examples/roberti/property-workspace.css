@@ -1,0 +1,66 @@
+/* Blue-gray record workspace and a compact secondary context panel. */
+.next-app:has(.property-workspace) #main { background: var(--ui-soft); }
+.next-app .property-workspace .overview-reveal {
+  margin-bottom: 18px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+}
+.next-app .property-workspace .overview-lid .with-map { padding-inline: clamp(14px, 2vw, 24px); }
+.next-app .property-workspace .property-heading h1 { letter-spacing: -.04em; overflow-wrap: anywhere; }
+.next-app .property-workspace .next-record-notes { margin-top: 0; }
+.next-app .property-workspace .next-record-notes .guide-section-actions .ui-button,
+.next-app .property-file-list .doc-name-button {
+  padding-inline: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-blue);
+  text-align: start;
+  font-weight: 700;
+}
+.next-app .property-file-list .doc-name-button:hover,
+.next-app .property-workspace .next-record-notes .guide-section-actions .ui-button:hover { text-decoration: underline; }
+.next-app .ui-detail-context { position: sticky; top: 16px; }
+.next-app .property-workspace .ui-detail-section :is(p, dd) { overflow-wrap: anywhere; }
+.next-app .property-workspace .ui-detail-section > :is(p, ul, dl) { margin-block: 8px; }
+.next-app .property-workspace .ui-detail-section > .ui-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,130px),1fr)); gap: 10px; }
+.next-app .property-workspace .ui-detail-section > .ui-facts > div { padding: 0; display: block; border: none; }
+.next-app .property-workspace .ui-detail-section > .ui-facts dd { margin: 3px 0 0; font-weight: 650; }
+.next-app .property-workspace .ui-detail-section > .ui-facts dt { font-size: .86rem; }
+.next-app .property-workspace .ui-detail-section .next-field-card { padding: 14px 0; }
+.next-app .property-workspace .ui-detail-section .next-field-card h2 { font-size: 1rem; letter-spacing: -.02em; }
+.next-app .property-workspace .property-overview-feedback { color: var(--ui-muted); }
+.next-app .property-workspace .property-workspace-link { display: inline-flex; align-items: center; min-height: 36px; color: var(--ui-blue); font-weight: 700; text-decoration: none; }
+.next-app .property-workspace .property-workspace-link:hover { text-decoration: underline; }
+.property-file-list, .property-diary-summary { list-style: none; padding: 0; }
+.property-file-list > li, .property-diary-summary > li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: baseline; padding: 8px 0; }
+.property-file-list > li + li { border-top: 1px solid var(--ui-line); }
+.property-file-list > li > :first-child { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.property-file-list small, .property-diary-summary small { color: var(--ui-muted); }
+.property-diary-summary > li { grid-template-columns: 7ch minmax(0,1fr); }
+.property-diary-summary > li > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.next-app .ui-detail-section.next-record-notes.section-editing > header button,
+.next-app .ui-detail-section.next-record-notes.section-editing > .record-note { display: none; }
+
+@container next-content (max-width: 740px) {
+  .next-app .ui-detail-context { position: static; }
+}
+@media (min-width: 1001px) {
+  .next-app:has(.property-workspace) .ui-global-rail { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow: auto; scrollbar-gutter: stable; }
+}
+:root[data-theme=light] .next-app {
+  --ui-blue: #18569a;
+  --ui-selected: #e0edf9;
+  --ui-text: #152d47;
+  --ui-muted: #4a6076;
+  --ui-soft: #f4f7fa;
+}
+.next-app .next-page .ui-table { background: var(--ui-surface); }
+.next-app .next-page .ui-table tbody tr:focus-within { background: var(--ui-selected); }
+.next-app .next-page .ui-table tbody tr:hover { background: var(--ui-soft); }
+.next-app .next-page .ui-table :is(td,th) { line-height: 1.4; }
+.next-app :is(.next-page,.property-workspace) :is(button,a,input,select,summary):focus-visible {
+  outline: 2px solid var(--ui-blue);
+  outline-offset: 2px;
+}
+.next-app .ui-detail-section.section-editing > .ui-facts { display:none; }
