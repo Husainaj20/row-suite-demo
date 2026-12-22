@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "managed_by": "ai-feed-v1",
+  "repository_id": "1500277300",
+  "source_branch": "main",
+  "source_sha": "cd55b4e58736277a9c087257bf20df08e57beeec",
+  "reviewed": "2026-12-22",
+  "assessment": "candidate",
+  "related": [
+    "pw-plan"
+  ],
+  "recommendation": "The repository ships static examples. Evaluate test planning only with a fictional local copy. A useful case would verify that repeated imports cannot regress visible state. Confirm the runner before adding any tooling.",
+  "scope": "Static review of the source tree and selected files. Verify versions and behavior before changing anything.",
+  "evidence": {
+    "inspected": [
+      "README.md",
+      "site/examples/roberti/controller.js"
+    ],
+    "signals": [],
+    "entry": "site/examples/airspace/index.html",
+    "test": null
+  },
+  "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
+  "feed": {
+    "updated": "2026-12-22",
+    "entries": [
+      {
+        "id": "codex-retry",
+        "product": "Codex CLI 0.179.0",
+        "published": "2026-12-17",
+        "effective": null,
+        "status": "release",
+        "priority": "high",
+        "url": "https://learn.chatgpt.com/docs/changelog",
+        "summary": "Retrying a sandboxed command outside the sandbox requires separate approval.",
+        "test": "Check the actual CLI build and the permission bridge. Replay a denied attempt and a less restricted retry with a fake executor. Pass if the second request stays blocked until a fresh decision and cancellation executes nothing."
+      },
+      {
+        "id": "claude-defaults",
+        "product": "Claude Code 2.1.354",
+        "published": "2026-12-21",
+        "effective": null,
+        "status": "conditional rollout",
+        "priority": "high",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "summary": "Saved model choices may resolve to 5.6. Explicit model IDs, enterprise availability and retention eligibility can differ.",
+        "test": "Mock an alias, an explicit pin and a restricted account. Show the effective model and effort. Reject any automatic choice outside an approved retention policy. Pass if pins survive and no restricted request leaves the client."
+      },
+      {
+        "id": "copilot-once",
+        "product": "GitHub Copilot CLI 1.0.130-2",
+        "published": "2026-12-22",
+        "effective": null,
+        "status": "prerelease",
+        "priority": "high",
+        "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.130-2",
+        "summary": "Assisted Permissions re-evaluates repeated actions after a single-use approval. Session approvals have separate semantics.",
+        "test": "Confirm the CLI and adapter first. Replay two identical fake requests under one-time approval and under session approval. The second one-time request must be reviewed again. Do not infer Microsoft 365 or Copilot Studio behavior."
+      },
+      {
+        "id": "studio-auth",
+        "product": "Microsoft Copilot Studio authentication",
+        "published": "2026-10-22",
+        "effective": null,
+        "status": "documentation baseline",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication",
+        "summary": "Published agent authentication can differ from draft settings. A visible sign-in screen alone gives insufficient evidence of resource access.",
+        "test": "Separate UI availability, user sign-in, agent access and resource authorization. Mock unsigned, unauthorized and permitted states. Pass if only the last can return fictional protected data and the other two preserve offline work."
+      },
+      {
+        "id": "pw-plan",
+        "product": "Playwright Test agents 1.56+",
+        "published": null,
+        "effective": null,
+        "status": "tooling baseline",
+        "priority": "medium",
+        "url": "https://playwright.dev/docs/test-agents",
+        "summary": "A planner can propose test coverage separately from test generation and automatic repair.",
+        "test": "Confirm runner compatibility first. Compare a planning-only proposal against existing tests using a local synthetic flow. Accept only a reproducible missing case that fails on a seeded regression and passes on the baseline. Keep automatic repairs off."
+      },
+      {
+        "id": "assistants-sunset",
+        "product": "OpenAI Assistants API",
+        "published": null,
+        "effective": "2026-08-26",
+        "status": "sunset",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/assistants/migration",
+        "summary": "The Assistants API reached its sunset on August 26, 2026. The mere presence of the OpenAI SDK does not establish use.",
+        "test": "Trace active calls before proposing migration. Replay synthetic conversation and tool results against a mock Responses adapter. Require equivalent ordering, cancellation and storage policy with zero legacy calls."
+      },
+      {
+        "id": "live-video",
+        "product": "OpenAI GPT-Live-1.2",
+        "published": "2026-12-18",
+        "effective": null,
+        "status": "release",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "summary": "Live sessions support adding video to voice interactions via WebRTC.",
+        "test": "Only assess for an existing live session. Simulate camera refusal and revocation. Pass if audio continues and no frames leave after revocation."
+      }
+    ]
+  }
+}
