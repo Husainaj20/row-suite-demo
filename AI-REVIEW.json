@@ -3,21 +3,23 @@
   "managed_by": "ai-feed-v1",
   "repository_id": "1500277300",
   "source_branch": "main",
-  "source_sha": "cd55b4e58736277a9c087257bf20df08e57beeec",
+  "source_sha": "bfdf7fbf375c84224731a7d56a35db86e6999575",
   "reviewed": "2026-12-22",
   "assessment": "candidate",
   "related": [
     "pw-plan"
   ],
-  "recommendation": "The repository ships static examples. Evaluate test planning only with a fictional local copy. A useful case would verify that repeated imports cannot regress visible state. Confirm the runner before adding any tooling.",
+  "recommendation": "The static demo changes how the sample opens and where the guided walk appears. Compare a proposed browser test against the existing manual checks. In an isolated fictional copy, test delayed initialization on a short phone screen. Keep loading guidance visible until the session is ready, remove it once ready and keep the next action reachable without blocking the target. Repeat after reload. Retain the test only if it catches a deliberately delayed session or obscured control. Verify runner compatibility first.",
   "scope": "Static review of the source tree and selected files. Verify versions and behavior before changing anything.",
   "evidence": {
     "inspected": [
       "README.md",
-      "site/examples/roberti/controller.js"
+      "site/examples/roberti/index.html",
+      "site/examples/roberti/preview/testing/testing.js",
+      "site/examples/roberti/preview/testing/testing.css"
     ],
     "signals": [],
-    "entry": "site/examples/airspace/index.html",
+    "entry": "site/examples/roberti/index.html",
     "test": null
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
