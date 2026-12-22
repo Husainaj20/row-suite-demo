@@ -3,23 +3,22 @@
   "managed_by": "ai-feed-v1",
   "repository_id": "1500277300",
   "source_branch": "main",
-  "source_sha": "bfdf7fbf375c84224731a7d56a35db86e6999575",
+  "source_sha": "90b69dba259ad67734756cdb420431ba41ae964c",
   "reviewed": "2026-12-22",
   "assessment": "candidate",
   "related": [
     "pw-plan"
   ],
-  "recommendation": "The static demo changes how the sample opens and where the guided walk appears. Compare a proposed browser test against the existing manual checks. In an isolated fictional copy, test delayed initialization on a short phone screen. Keep loading guidance visible until the session is ready, remove it once ready and keep the next action reachable without blocking the target. Repeat after reload. Retain the test only if it catches a deliberately delayed session or obscured control. Verify runner compatibility first.",
-  "scope": "Static review of the source tree and selected files. Verify versions and behavior before changing anything.",
+  "recommendation": "The repository ships static examples. Evaluate test planning only with a fictional local copy. A useful case would verify that repeated imports cannot regress visible state. Confirm the runner before adding any tooling.\n\n2026-12-22: Current changed source is a static fictional bundle; inspected the built testing script and controller, no runner established. Existing planning-only recommendation stands. Add synthetic browser storage failure and simultaneous imported updates with the same identity and sequence; pass if stale import cannot regress visible state and no live network traffic occurs. No actual browser test performed. Recheck unminified source and runner before implementation; rollback test fixture only. No new provider match.",
+  "scope": "Static review of the pinned default-branch tree and selected manifests, documentation, tests and adapters. Verify installed versions, policy and behavior before changing anything.",
   "evidence": {
     "inspected": [
       "README.md",
-      "site/examples/roberti/index.html",
-      "site/examples/roberti/preview/testing/testing.js",
-      "site/examples/roberti/preview/testing/testing.css"
+      "site/examples/roberti/controller.js",
+      "site/examples/roberti/preview/testing/testing.js"
     ],
     "signals": [],
-    "entry": "site/examples/roberti/index.html",
+    "entry": "site/examples/airspace/index.html",
     "test": null
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
@@ -102,6 +101,127 @@
         "url": "https://developers.openai.com/api/docs/changelog",
         "summary": "Live sessions support adding video to voice interactions via WebRTC.",
         "test": "Only assess for an existing live session. Simulate camera refusal and revocation. Pass if audio continues and no frames leave after revocation."
+      },
+      {
+        "id": "claude-opus-56-api-retention",
+        "product": "Anthropic Claude API Opus 5.6",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "release",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "summary": "Opus 5.6 is a covered model: 30-day retention unless eligible for zero retention. API rejects ineligible requests; cloud-hosted variants have separate controls. $4/$20 per million input/output tokens. No entitlement verified.",
+        "test": "Mock eligible and ineligible workspaces and exact model IDs. Pass only if the policy blocks the ineligible request before transmission and never silently enables retention or substitutes a model. Benchmark synthetic tasks only after explicit approval."
+      },
+      {
+        "id": "claude-tls-p384",
+        "product": "Anthropic Claude API and Claude Code endpoints",
+        "published": "2026-12-18",
+        "effective": null,
+        "status": "staged certificate change",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "summary": "Anthropic is switching endpoint certificates to P-384 keys; TLS 1.3 is a future requirement without a published date. Legacy proxies or certificate pins may fail; preserve normal trust validation.",
+        "test": "Use the same approved client/proxy against https://code.claude.com/docs without credentials. Pass if the TLS handshake and certificate verification succeed and an untrusted certificate remains rejected; otherwise stop, update trust configuration and retest."
+      },
+      {
+        "id": "claude-tracing-content",
+        "product": "Anthropic Claude API tracing",
+        "published": "2026-12-15",
+        "effective": null,
+        "status": "release",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "summary": "API tracing now includes OpenAI-compatible chat requests and MCP client operations. Full-content destinations receive chat inputs and outputs; destination permissions and retention need separate review.",
+        "test": "With a synthetic sentinel and mock OTLP collector, select metadata-only export. Pass if correlation works without any sentinel prompt/reply, credential or tool argument crossing the configured boundary; reject full-content export for restricted workloads."
+      },
+      {
+        "id": "copilot-claude-56-models",
+        "product": "GitHub Copilot model catalog",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "GA; policy dependent",
+        "priority": "high",
+        "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "summary": "GitHub Copilot offers both models; Opus retention is default unless eligible for enterprise ZDR. Admin model enablement and actual SDK/CLI catalog remain account dependent. Not Microsoft 365 or Copilot Studio.",
+        "test": "Mock model listing with disabled and allowed model rows plus an unverified retention class. Pass if disabled or unapproved models cannot be selected, explicit IDs survive, and a model substitution is rejected; no network calls."
+      },
+      {
+        "id": "gemini-helium-document-default",
+        "product": "Gemini API Helium",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "GA",
+        "priority": "high",
+        "url": "https://aistudio.google.com/docs/changelog",
+        "summary": "Helium is GA on Gemini API Interactions and generateContent; PDF input defaults to rendered page images, extracted text must be requested explicitly, video routing defaults to auto in supported SDKs. Cost and latency claims are vendor benchmarks. Vertex availability/region not established by this source.",
+        "test": "Replay a synthetic PDF with a selectable-text layer and a scanned page in a test adapter. Pass if explicitly requested layers are mapped correctly, page citations remain stable, and token/cost differences are recorded; compare quality before routing changes."
+      },
+      {
+        "id": "openai-fine-tuning-shutdown",
+        "product": "OpenAI self-serve fine-tuning API",
+        "published": "2026-05-07",
+        "effective": "2026-12-15",
+        "status": "shutdown",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "Self-serve job creation, history and checkpoint permission management ended December 15, earlier than the original January 6 cutoff. Existing fine-tuned models can serve only until their base retires.",
+        "test": "Stub retired endpoints and an existing model ID; pass if no training jobs are queued, retired calls fail explicitly, inference uses an approved existing model or deterministic fallback, and no permission is widened."
+      },
+      {
+        "id": "openai-legacy-model-january14",
+        "product": "OpenAI API GPT-4o and GPT-4.1 families",
+        "published": "2026-10-14",
+        "effective": "2027-01-14",
+        "status": "deprecated",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "January 14 API shutdown affects the listed families and snapshots. Vendor replacement is GPT-6 Luna. This is a rechecked milestone, not a new announcement; deployment overrides remain unknown.",
+        "test": "Inventory exact model IDs including runtime overrides locally. Mock retired IDs and validate replacement output against the existing schemas, cost cap and fallback. Pass if no retiring model can be called after cutoff and deterministic functionality remains."
+      },
+      {
+        "id": "openai-realtime-january20",
+        "product": "OpenAI legacy Realtime and Audio API models",
+        "published": "2026-07-20",
+        "effective": "2027-01-20",
+        "status": "deprecated",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "January 20 shutdown for listed legacy realtime and audio models; replacements include gpt-realtime-2.1 and gpt-audio-1.5. This is a rechecked milestone, not a new announcement.",
+        "test": "Check exact configured model IDs; replay synthetic connect, disconnect, interruption and cancellation. Pass if no retired calls occur, the replacement obeys permission/retention controls, and interruption ends output."
+      },
+      {
+        "id": "openai-eu-priority-january11",
+        "product": "OpenAI EU residency fast/priority processing",
+        "published": "2026-11-18",
+        "effective": "2027-01-11",
+        "status": "deprecated",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "Fast and priority processing with EU residency for listed models ends January 11. Use Standard processing or an explicitly approved GPT-6.2 alternative. Rechecked milestone, not a fresh notice.",
+        "test": "Mock EU-resident calls using retiring tier/model combinations. Pass if blocked or explicitly mapped to Standard while preserving EU endpoint and residency; never silently fail over to a non-EU region."
+      },
+      {
+        "id": "openai-agents-outcome-beta",
+        "product": "OpenAI Agents API session outcomes",
+        "published": "2026-12-14",
+        "effective": null,
+        "status": "public beta",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "summary": "Agent sessions can request an evaluator verdict and bounded revisions. The Agents API supports US residency only and is not ZDR eligible even with self-hosted execution. Treat evaluator as advisory and independent deterministic tests as authoritative.",
+        "test": "Use synthetic criteria with a deliberately failing artifact and mock evaluator. Pass if revisions are bounded, a false positive cannot bypass deterministic checks, and prohibited retention or residency settings prevent dispatch."
+      },
+      {
+        "id": "vertex-extensions-shutdown",
+        "product": "Google Vertex AI Extensions",
+        "published": "2026-05-26",
+        "effective": "2026-11-26",
+        "status": "shutdown notice milestone",
+        "priority": "high",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes",
+        "summary": "Google documented shutdown after November 26 and recommended migration to Agent Platform. This is a rechecked prior deadline; actual endpoint response was not tested.",
+        "test": "Look for exact Extension calls, not generic Vertex usage. Stub an unavailable extension and verify the replacement requires explicit IAM/region configuration; pass if no unauthorized calls or live record writes occur."
       }
     ]
   }
