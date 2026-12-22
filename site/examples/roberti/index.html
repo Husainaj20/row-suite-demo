@@ -7,6 +7,16 @@ font:600 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-decoration:non
 #row-suite-navigation a:focus-visible{outline:2px solid #075885;outline-offset:-2px}
 @media(max-width:440px){#row-suite-navigation a{padding-inline:4px;font-size:11px}}
 @media print{#row-suite-navigation{display:none!important}}
+</style><style id="public-short-editor">
+@media (max-height: 300px) {
+  /* Give the note editor the space occupied by the two public toolbars.
+     Minimize or close the editor to bring both toolbars back. */
+  body:has(.mk-panel) :is(#row-suite-navigation, #rt-testing-bar) { visibility: hidden; }
+  #rt-testing ~ .mk-root .mk-panel, #rt-testing ~ .mk-root.mk-top .mk-panel {
+    top: 5px;
+    max-height: calc(100dvh - 10px);
+  }
+}
 </style></head>
 <body><nav id="row-suite-navigation" aria-label="ROW Suite navigation"><a href="../../review/#apps">← Review</a><a href="../../#/apps">ROW Suite apps</a><a href="../../#/s/roberti">Roberti</a></nav><script>(() => {
 const links = Array.from(document.getElementById("row-suite-navigation").children);
