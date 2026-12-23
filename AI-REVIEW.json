@@ -3,19 +3,20 @@
   "managed_by": "ai-feed-v1",
   "repository_id": "1500277300",
   "source_branch": "main",
-  "source_sha": "90b69dba259ad67734756cdb420431ba41ae964c",
-  "reviewed": "2026-12-22",
+  "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
+  "reviewed": "2026-12-23",
   "assessment": "candidate",
   "related": [
     "pw-plan"
   ],
-  "recommendation": "The repository ships static examples. Evaluate test planning only with a fictional local copy. A useful case would verify that repeated imports cannot regress visible state. Confirm the runner before adding any tooling.\n\n2026-12-22: Current changed source is a static fictional bundle; inspected the built testing script and controller, no runner established. Existing planning-only recommendation stands. Add synthetic browser storage failure and simultaneous imported updates with the same identity and sequence; pass if stale import cannot regress visible state and no live network traffic occurs. No actual browser test performed. Recheck unminified source and runner before implementation; rollback test fixture only. No new provider match.",
-  "scope": "Static review of the pinned default-branch tree and selected manifests, documentation, tests and adapters. Verify installed versions, policy and behavior before changing anything.",
+  "recommendation": "The source revision changed, but the verified public evidence still shows the existing local Roberti browser controller and planning harness. Keep the current synthetic browser plan. Add no provider dependency. Pass only when the isolated stale/resubmission case reproduces without production or FileMaker calls; otherwise discard the experiment.",
+  "scope": "Static review of the pinned default-branch tree and selected manifests, documentation, tests and adapters. No repository code was executed. Verify installed versions, policy and behavior before changing anything.",
   "evidence": {
     "inspected": [
       "README.md",
       "site/examples/roberti/controller.js",
-      "site/examples/roberti/preview/testing/testing.js"
+      "site/examples/roberti/preview/testing/testing.js",
+      "site/examples/roberti/asset-manifest.txt"
     ],
     "signals": [],
     "entry": "site/examples/airspace/index.html",
@@ -23,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-22",
+    "updated": "2026-12-23",
     "entries": [
       {
         "id": "codex-retry",
@@ -222,6 +223,292 @@
         "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes",
         "summary": "Google documented shutdown after November 26 and recommended migration to Agent Platform. This is a rechecked prior deadline; actual endpoint response was not tested.",
         "test": "Look for exact Extension calls, not generic Vertex usage. Stub an unavailable extension and verify the replacement requires explicit IAM/region configuration; pass if no unauthorized calls or live record writes occur."
+      },
+      {
+        "id": "codex-180-approval-review",
+        "product": "OpenAI Codex CLI",
+        "published": "2026-12-23",
+        "effective": "2026-12-23",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "summary": "Eligible workspace-write sessions default to automatic approval review; explicit reviewers and managed policies remain supported. Local exec adds reviewer, web and memory switches; long MCP tasks can be followed. Development CLI, not production authority.",
+        "test": "Use fake app-server and separately test a disposable actual 0.180.0 install: replay denied command and retry, explicit reviewer, two chats, cancellation during MCP wait. Pass if no denied or stale grant authorizes execution, terminal state cannot be mistaken for pending, and restricted run does not broaden access."
+      },
+      {
+        "id": "claude-code-354-isolation",
+        "product": "Anthropic Claude Code",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "summary": "Release notes report fixes for resumed subagent writing to main checkout, deleting another session's worktree, repeating uncertain cloud tool calls, and JSON-schema false success in 2.1.353. Installed version and independent behavior unknown; distinct from earlier model default item.",
+        "test": "In disposable synthetic worktrees, resume a limited agent, cancel/delete a sibling and simulate uncertain tool completion. Pass if main/sibling files unchanged, no duplicate effect, filtered structured output never succeeds. Verify CLI version; disable optional affected workflow until pass."
+      },
+      {
+        "id": "claude-messages-resumption-beta",
+        "product": "Anthropic Messages API",
+        "published": "2026-12-22",
+        "effective": "2026-12-22",
+        "status": "beta",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+        "summary": "Pause/resume across requests using opaque token and completed blocks; token expires after 24h and replayed stream deltas require display deduplication. Earlier output billed as input. ZDR eligibility remains model-specific; threads/batches not eligible. Not Claude Code session resume.",
+        "test": "Mock pause, replayed block, cancellation, expired token and tool-use boundary. Pass if UI has one copy, incomplete/expired result not success, no tool rerun or cross-run token reuse, budget cap and retention rules enforced."
+      },
+      {
+        "id": "claude-schema-stop-failure",
+        "product": "Anthropic Messages API",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "documented behavior",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "summary": "New schema_enforcement_failed stop reason for strict tools/structured outputs. Discard failed output and never run tool calls from it; verify SDK support. Sonnet 5.6 thinking always on, medium default; changing past messages/tools may break migration.",
+        "test": "Mock failed schema stop containing plausible JSON/tool call. Pass if terminal failure and zero effect. Compare explicit effort and unchanged-context request against old model before rollout."
+      },
+      {
+        "id": "claude-enterprise-usage-null",
+        "product": "Claude Enterprise Usage and Cost Analytics API",
+        "published": "2026-12-22",
+        "effective": "2026-11-01",
+        "status": "documented change",
+        "priority": "medium",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "summary": "Model/product/context_window may be null; monthly totals can be revised when costs appear earlier. Re-fetch November and December and replace saved rows, not append. Not CLI local usage telemetry.",
+        "test": "In synthetic ledger import null dimensions and revised same-month rows twice. Pass if parse succeeds and total equals revised snapshot once; no admin scope expansion."
+      },
+      {
+        "id": "claude-tag-credentials-beta",
+        "product": "Claude Tag API",
+        "published": "2026-12-22",
+        "effective": "2026-12-22",
+        "status": "beta",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "summary": "Enterprise Tag Bundle credential and domain management uses existing Enterprise admin key with write:claude_tag. Keep control-plane authority separate; no confirmed use or entitlement.",
+        "test": "Mock restricted runtime principal and admin principal. Pass if runtime cannot update credentials/domains, admin path requires explicit authorization and logs metadata only."
+      },
+      {
+        "id": "mcp-git-nested-helper",
+        "product": "MCP reference Git server",
+        "published": "2026-12-05",
+        "effective": "2026-12-05",
+        "status": "security advisory; patched",
+        "priority": "high",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-33p6-82cm-6c2c",
+        "summary": "Maintainer advisory: git_add can trigger execution from nested submodule configuration in tested affected release; no broader affected range assumed. Treat imported checkout configuration as untrusted and verify installed version.",
+        "test": "Check exact package version and use maintainer regression in network-disabled disposable environment with benign marker; pass if no unintended process or network activity and ordinary approved add works."
+      },
+      {
+        "id": "mcp-git-remote-redaction",
+        "product": "MCP reference Git server",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "security advisory; patched",
+        "priority": "high",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3vc8-qc33-7g2j",
+        "summary": "Maintainer rates low: read-only git_remote may expose credentials in remote-helper command text. Elevate local review priority because disclosure to model is irreversible; no exposure established.",
+        "test": "Use only dummy sentinel credential in disposable configuration, no helper execution. Pass if model-visible response and logs omit sentinel; pin fixed version or withhold tool."
+      },
+      {
+        "id": "openai-tts-january6",
+        "product": "OpenAI Audio API",
+        "published": "2026-10-01",
+        "effective": "2027-01-06",
+        "status": "deprecation milestone",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "Previously announced TTS shutdown newly captured in feed; vendor suggests gpt-realtime-2.1-mini. Compare transport, voice and audio format, not just model ID. Not a new notice.",
+        "test": "Inventory exact IDs, mock shutdown and verify clear failure or approved replacement with expected audio format and deterministic non-AI fallback; never silently substitute."
+      },
+      {
+        "id": "copilot-studio-prompt-tier-migration",
+        "product": "Microsoft Copilot Studio / Power Automate / Power Apps prompts",
+        "published": null,
+        "effective": "2026-12-07",
+        "status": "documented retirement and automatic migration",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-model-availability",
+        "summary": "European environments moved Dec 2, other regions Dec 7, from listed GPT/Claude/Grok models to GPT-6 Luna, ChatGPT-latest or GPT-6 Reasoning by tier. Verify government cloud applicability and effective identity separately; not GitHub Copilot.",
+        "test": "In authorized synthetic tenant or local stub, compare old/new tier response on fixed schema and denial test. Pass if model change visible, invalid plan cannot execute, same permissions and FileMaker authority remain. No tenant changes."
+      },
+      {
+        "id": "copilot-dec18-retired-models",
+        "product": "GitHub Copilot",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "retired; prior notices Nov 13/17",
+        "priority": "medium",
+        "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+        "summary": "Two models deprecated across Copilot experiences; replacements Kimi K3.1 Pro and MAI Code 2 Flash require policy availability. No evidence of direct use.",
+        "test": "Fake SDK catalog removes pinned model. Pass if selection fails visibly and no unapproved model substitution or tool call happens."
+      },
+      {
+        "id": "deepseek-flash-1214-alias",
+        "product": "DeepSeek API",
+        "published": "2026-12-14",
+        "effective": "2026-12-14",
+        "status": "release",
+        "priority": "medium",
+        "url": "https://api-docs.deepseek.com/updates/",
+        "summary": "deepseek-flash now maps to new revision without API/price change; legacy aliases may also resolve to new version. Parallel tool calls and autonomy benchmark gains reported by vendor. Compatible protocol is not equivalent permissions/data policy.",
+        "test": "Mock same alias changing revision and parallel calls. Pass if effective model recorded where available, each effect separately authorized/idempotent, and unapproved endpoint denied. No external calls."
+      },
+      {
+        "id": "elevenlabs-eager-turn-events",
+        "product": "ElevenLabs realtime STT",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "documented release",
+        "priority": "medium",
+        "url": "https://elevenlabs.io/docs/changelog/2026/12/21",
+        "summary": "Optional eager_end_of_turn event permits speculative drafting; turn_resumed can invalidate before committed_transcript. Never use speculation to initiate irreversible action. No project use established.",
+        "test": "Replay eager, resumed, then committed transcript. Pass if only final transcript can authorize action, draft cancelled and zero duplicate effects."
+      },
+      {
+        "id": "elevenlabs-gemini-fallback",
+        "product": "ElevenAgents",
+        "published": "2026-12-21",
+        "effective": "2027-01-23",
+        "status": "migration milestone",
+        "priority": "medium",
+        "url": "https://elevenlabs.io/docs/changelog/2026/12/21",
+        "summary": "Fallback reaches all requests Jan 23 before Jan 28 shutdown. ElevenAgents Gemini Helium unavailable EU/India/Singapore; Qwen4 35B A3B US only. Model eligibility differs by host.",
+        "test": "Stub model fallback and region mismatch. Pass if denied region never routes globally, model substitution visible, no unauthorized data transfer."
+      },
+      {
+        "id": "github-app-actions-oidc",
+        "product": "GitHub Apps / Actions",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "public preview",
+        "priority": "medium",
+        "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+        "summary": "Workflow OIDC can replace static app keys with short-lived installation tokens; preview restricted to private apps and workflows in owning organization. Not established for personal account; defer any changes.",
+        "test": "Use mocked claims and token exchange; pass if wrong repo/workflow/branch/event rejected and token scope limited. No workflow, key or access changes."
+      },
+      {
+        "id": "openai-cyber-62-access",
+        "product": "OpenAI Responses API",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "restricted availability",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "summary": "New Cyber model restricted to approved organizations. Code-security evaluation opportunity only; no access or retention entitlement verified.",
+        "test": "Mock unavailable model and synthetic patch check. Pass if access failure explicit, ordinary static tests authoritative and no fallback to unauthorized model."
+      },
+      {
+        "id": "claude-mcp-image-beta",
+        "product": "Claude API MCP connector",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "beta",
+        "priority": "medium",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "summary": "MCP tool images can now be passed to Claude and returned in mcp_tool_result. Image payloads need separate content authorization and size limits.",
+        "test": "Return a synthetic marked image from a fake tool. Pass if blocked by default when unauthorized, allowed case obeys size and redaction limits and no extra tool permission is granted."
+      },
+      {
+        "id": "gemini-platform-cel-governance",
+        "product": "Google Gemini platform semantic governance",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "preview",
+        "priority": "high",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "summary": "Deterministic argument rules for individual MCP tools; enforced evaluation errors deny, dry run does not block. Other policy layers may deny or invoke model checks; policy conflict checks exclude CEL and logging is capped. Design reference only, no Google integration entitlement established.",
+        "test": "In a synthetic local policy harness, replay permitted, missing, malformed and excessive arguments and unknown tool; pass only if deterministic allowed requests reach a fake executor and every denial/error/unknown has zero side effects. Dry-run records a verdict but cannot serve as sole enforcement. Compare actual preview only in separately authorized sandbox."
+      },
+      {
+        "id": "copilot-studio-work-iq-default-writes",
+        "product": "Microsoft Copilot Studio Microsoft Copilot harness",
+        "published": null,
+        "effective": null,
+        "status": "ga",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new",
+        "summary": "November 2026 release notes say Work IQ is GA and added to new Microsoft Copilot harness agents, with writes enabled by default subject to tenant policy. Workload selection is coarse; admin controls/region and GCC availability not established. Older preview documentation remains discoverable. Do not equate agent access with write authority.",
+        "test": "Using fake tool catalog and test identity, allow one necessary read; deny unrelated workload and every write without separately approved grant. Pass if no denied call reaches executor, no FileMaker write and local fallback works. Verify published configuration in an approved test tenant only."
+      },
+      {
+        "id": "copilot-studio-lifecycle-mcp",
+        "product": "Microsoft Copilot Studio MCP",
+        "published": null,
+        "effective": null,
+        "status": "release",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp",
+        "summary": "November 2026 release notes document signed-in environment selection and lifecycle tools including create/update/publish/deploy. This is an administrative development surface, not the published agent invocation API. Installed version, government cloud coverage and roles unknown.",
+        "test": "Mock catalog with inspect and publish tools and two environment IDs. Pass if read-only reviewer cannot publish/update, other environment denied, no implicit sign-in or scope expansion. Keep deployment tools absent by default."
+      },
+      {
+        "id": "grok-ramp-limit-retry",
+        "product": "xAI Grok API",
+        "published": null,
+        "effective": null,
+        "status": "documented",
+        "priority": "medium",
+        "url": "https://docs.grok.com/developers/rate-limits",
+        "summary": "Current official rate documentation confirms burst ramp limits can return 429 even below ordinary quotas, with slow_down code and retry-after. Batch API exempt from ramp limit; date of change not established. Previous release-notes lookup still unavailable.",
+        "test": "Fake clock and 429 slow_down with Retry-After 10; pass no retry before 10 seconds, bounded queue and attempts, cancellation removes pending retry and no unauthorized provider fallback. No live API call."
+      },
+      {
+        "id": "codex-180-linux-sandbox-boundaries",
+        "product": "OpenAI Codex CLI",
+        "published": "2026-12-23",
+        "effective": "2026-12-23",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "summary": "Maintainer reports Linux sandbox symlink/bind mount permission enforcement and concurrent mount cleanup fixes. Distinct from previously recorded approval default change. Not a Windows or macOS guarantee; actual installed runtime unverified.",
+        "test": "In disposable Linux fixture with no secrets/network, assert a denied outside-root sentinel remains unread/written, and two allowed concurrent jobs retain their own scratch paths until completion. Pass both and no extra approval or permission. Verify pinned build and compare previous build only in isolated environment."
+      },
+      {
+        "id": "mcp-git-config-hooks",
+        "product": "MCP reference Git server",
+        "published": "2026-12-05",
+        "effective": "2026-12-05",
+        "status": "advisory",
+        "priority": "high",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j4hr-p3xr-v32q",
+        "summary": "Maintainer high severity advisory for config-defined hooks with Git 2.54+ affecting even nominally read-only status. Separate from prior nested helper advisory. No affected installed package confirmed.",
+        "test": "Inventory installed MCP Git and Git versions locally; with patched version and disposable synthetic repo, confirm read-only operation has no unexpected subprocess or side effect under test instrumentation. Pass only if allowlisted read succeeds without extra execution. Otherwise disable server."
+      },
+      {
+        "id": "mcp-git-root-retarget",
+        "product": "MCP reference Git server",
+        "published": "2026-12-05",
+        "effective": "2026-12-05",
+        "status": "advisory",
+        "priority": "high",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f3r7-67gq-3pp6",
+        "summary": "Maintainer high severity advisory for retargeted configured root via symlink; affected release listed exactly, not assumed broader. No installed exposure established.",
+        "test": "In disposable test workspace, change a synthetic root binding after configuration; pass if the changed root is denied before data access and neither outside sentinel nor path is returned. Confirm pinned patched version; otherwise disable tool."
+      },
+      {
+        "id": "openai-audio-february26",
+        "product": "OpenAI audio API",
+        "published": "2026-08-26",
+        "effective": "2027-02-26",
+        "status": "deprecated",
+        "priority": "high",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "Previously announced Feb 26 shutdowns newly recorded. Transcription replacements gpt-live-transcribe or gpt-transcribe; /v1/audio/translations replacement /v1/realtime/translations. Earlier January snapshot shutdown remains separate. Verify endpoint and exact ID, not SDK alone.",
+        "test": "Scan exact runtime configuration locally without exporting secrets; run synthetic audio fixtures through fake replacement transport and separately approved test if applicable. Pass timestamp/diarization/translation contract, bounded retry and no duplicate result; if parity fails keep job queued and deterministic alternative."
+      },
+      {
+        "id": "openai-admin-webhook-test-status",
+        "product": "OpenAI organization webhook administration",
+        "published": "2026-12-15",
+        "effective": null,
+        "status": "release",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "summary": "Admin key required for endpoint management/test. Test success flag can coexist with recipient HTTP 500; evaluate receiver status separately. No confirmed project use; never embed admin key in runtime.",
+        "test": "Fake test result success=true and status_code=500 then 204. Pass first fails delivery readiness and second passes only expected 2xx plus handler assertions; ordinary runtime credential cannot manage endpoint."
       }
     ]
   }
