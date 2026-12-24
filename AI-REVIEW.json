@@ -4,13 +4,13 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-23",
+  "reviewed": "2026-12-24",
   "assessment": "candidate",
   "related": [
     "pw-plan"
   ],
-  "recommendation": "The source revision changed, but the verified public evidence still shows the existing local Roberti browser controller and planning harness. Keep the current synthetic browser plan. Add no provider dependency. Pass only when the isolated stale/resubmission case reproduces without production or FileMaker calls; otherwise discard the experiment.",
-  "scope": "Static review of the pinned default-branch tree and selected manifests, documentation, tests and adapters. No repository code was executed. Verify installed versions, policy and behavior before changing anything.",
+  "recommendation": "Keep the existing Roberti browser test plan focused on the public demo. In an isolated synthetic browser session, verify a return and resubmission updates the displayed record exactly once. Defer provider changes because the public demo has no established need for a new provider dependency.",
+  "scope": "Static review of the pinned default-branch tree, manifests, adapters and tests. Installed provider versions and runtime overrides require separate verification.",
   "evidence": {
     "inspected": [
       "README.md",
@@ -24,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-23",
+    "updated": "2026-12-24",
     "entries": [
       {
         "id": "codex-retry",
@@ -254,7 +254,7 @@
         "status": "beta",
         "priority": "high",
         "url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
-        "summary": "Pause/resume across requests using opaque token and completed blocks; token expires after 24h and replayed stream deltas require display deduplication. Earlier output billed as input. ZDR eligibility remains model-specific; threads/batches not eligible. Not Claude Code session resume.",
+        "summary": "Pause/resume across requests using opaque token and completed blocks; token expires after 24h and replayed stream deltas require display deduplication. Earlier output billed as input. ZDR eligibility remains model-specific; threads/batches not eligible. Not Claude Code session resume. Python SDK 2.25.0 (Dec 22) adds auto-resume middleware and incomplete block/replay types. Opt in only after bounded replay tests.",
         "test": "Mock pause, replayed block, cancellation, expired token and tool-use boundary. Pass if UI has one copy, incomplete/expired result not success, no tool rerun or cross-run token reuse, budget cap and retention rules enforced."
       },
       {
@@ -265,7 +265,7 @@
         "status": "documented behavior",
         "priority": "high",
         "url": "https://platform.claude.com/docs/en/release-notes/overview",
-        "summary": "New schema_enforcement_failed stop reason for strict tools/structured outputs. Discard failed output and never run tool calls from it; verify SDK support. Sonnet 5.6 thinking always on, medium default; changing past messages/tools may break migration.",
+        "summary": "New schema_enforcement_failed stop reason for strict tools/structured outputs. Discard failed output and never run tool calls from it; verify SDK support. Sonnet 5.6 thinking always on, medium default; changing past messages/tools may break migration. Python SDK 2.25.0 changes beta stop_details to a union; check type before reading refusal fields.",
         "test": "Mock failed schema stop containing plausible JSON/tool call. Pass if terminal failure and zero effect. Compare explicit effort and unchanged-context request against old model before rollout."
       },
       {
@@ -291,28 +291,6 @@
         "test": "Mock restricted runtime principal and admin principal. Pass if runtime cannot update credentials/domains, admin path requires explicit authorization and logs metadata only."
       },
       {
-        "id": "mcp-git-nested-helper",
-        "product": "MCP reference Git server",
-        "published": "2026-12-05",
-        "effective": "2026-12-05",
-        "status": "security advisory; patched",
-        "priority": "high",
-        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-33p6-82cm-6c2c",
-        "summary": "Maintainer advisory: git_add can trigger execution from nested submodule configuration in tested affected release; no broader affected range assumed. Treat imported checkout configuration as untrusted and verify installed version.",
-        "test": "Check exact package version and use maintainer regression in network-disabled disposable environment with benign marker; pass if no unintended process or network activity and ordinary approved add works."
-      },
-      {
-        "id": "mcp-git-remote-redaction",
-        "product": "MCP reference Git server",
-        "published": "2026-12-18",
-        "effective": "2026-12-18",
-        "status": "security advisory; patched",
-        "priority": "high",
-        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3vc8-qc33-7g2j",
-        "summary": "Maintainer rates low: read-only git_remote may expose credentials in remote-helper command text. Elevate local review priority because disclosure to model is irreversible; no exposure established.",
-        "test": "Use only dummy sentinel credential in disposable configuration, no helper execution. Pass if model-visible response and logs omit sentinel; pin fixed version or withhold tool."
-      },
-      {
         "id": "openai-tts-january6",
         "product": "OpenAI Audio API",
         "published": "2026-10-01",
@@ -320,8 +298,8 @@
         "status": "deprecation milestone",
         "priority": "high",
         "url": "https://developers.openai.com/api/docs/deprecations",
-        "summary": "Previously announced TTS shutdown newly captured in feed; vendor suggests gpt-realtime-2.1-mini. Compare transport, voice and audio format, not just model ID. Not a new notice.",
-        "test": "Inventory exact IDs, mock shutdown and verify clear failure or approved replacement with expected audio format and deterministic non-AI fallback; never silently substitute."
+        "summary": "Previously announced TTS shutdown newly captured in feed; vendor suggests gpt-realtime-2.1-mini. Compare transport, voice and audio format, not just model ID. Not a new notice. Dec 24 recheck explicitly says replacement cannot use /v1/audio/speech: use Realtime API, verify retention and transport. Speech may paraphrase source; exact reading requires full audio-to-source comparison.",
+        "test": "Inventory exact IDs, mock shutdown and verify clear failure or approved replacement with expected audio format and deterministic non-AI fallback; never silently substitute. For exact reading use approved synthetic text and full recording comparison; fail any omission or substitution."
       },
       {
         "id": "copilot-studio-prompt-tier-migration",
@@ -447,12 +425,12 @@
       {
         "id": "grok-ramp-limit-retry",
         "product": "xAI Grok API",
-        "published": null,
+        "published": "2026-12-14",
         "effective": null,
         "status": "documented",
         "priority": "medium",
-        "url": "https://docs.grok.com/developers/rate-limits",
-        "summary": "Current official rate documentation confirms burst ramp limits can return 429 even below ordinary quotas, with slow_down code and retry-after. Batch API exempt from ramp limit; date of change not established. Previous release-notes lookup still unavailable.",
+        "url": "https://docs.grok.com/developers/release-notes",
+        "summary": "Official Dec 14 release notes now recovered: burst ramp limits can return 429 slow_down below ordinary quotas. Rate-limit docs specify Retry-After and Batch exemption; no provider behavior tested.",
         "test": "Fake clock and 429 slow_down with Retry-After 10; pass no retry before 10 seconds, bounded queue and attempts, cancellation removes pending retry and no unauthorized provider fallback. No live API call."
       },
       {
@@ -465,28 +443,6 @@
         "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
         "summary": "Maintainer reports Linux sandbox symlink/bind mount permission enforcement and concurrent mount cleanup fixes. Distinct from previously recorded approval default change. Not a Windows or macOS guarantee; actual installed runtime unverified.",
         "test": "In disposable Linux fixture with no secrets/network, assert a denied outside-root sentinel remains unread/written, and two allowed concurrent jobs retain their own scratch paths until completion. Pass both and no extra approval or permission. Verify pinned build and compare previous build only in isolated environment."
-      },
-      {
-        "id": "mcp-git-config-hooks",
-        "product": "MCP reference Git server",
-        "published": "2026-12-05",
-        "effective": "2026-12-05",
-        "status": "advisory",
-        "priority": "high",
-        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j4hr-p3xr-v32q",
-        "summary": "Maintainer high severity advisory for config-defined hooks with Git 2.54+ affecting even nominally read-only status. Separate from prior nested helper advisory. No affected installed package confirmed.",
-        "test": "Inventory installed MCP Git and Git versions locally; with patched version and disposable synthetic repo, confirm read-only operation has no unexpected subprocess or side effect under test instrumentation. Pass only if allowlisted read succeeds without extra execution. Otherwise disable server."
-      },
-      {
-        "id": "mcp-git-root-retarget",
-        "product": "MCP reference Git server",
-        "published": "2026-12-05",
-        "effective": "2026-12-05",
-        "status": "advisory",
-        "priority": "high",
-        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f3r7-67gq-3pp6",
-        "summary": "Maintainer high severity advisory for retargeted configured root via symlink; affected release listed exactly, not assumed broader. No installed exposure established.",
-        "test": "In disposable test workspace, change a synthetic root binding after configuration; pass if the changed root is denied before data access and neither outside sentinel nor path is returned. Confirm pinned patched version; otherwise disable tool."
       },
       {
         "id": "openai-audio-february26",
@@ -509,6 +465,116 @@
         "url": "https://developers.openai.com/api/docs/changelog",
         "summary": "Admin key required for endpoint management/test. Test success flag can coexist with recipient HTTP 500; evaluate receiver status separately. No confirmed project use; never embed admin key in runtime.",
         "test": "Fake test result success=true and status_code=500 then 204. Pass first fails delivery readiness and second passes only expected 2xx plus handler assertions; ordinary runtime credential cannot manage endpoint."
+      },
+      {
+        "id": "claude-code-358-windows-auto-mode",
+        "product": "Claude Code",
+        "published": "2026-12-24",
+        "effective": "2026-12-24",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+        "summary": "Claude Code 2.1.358 changes how auto mode evaluates certain deletion requests under Git Bash on Windows.",
+        "test": "Use a simulated Windows agent to verify the configured permission mode and that denied requests never reach the executor."
+      },
+      {
+        "id": "claude-code-353-custom-proxy-auth",
+        "product": "Claude Code",
+        "published": "2026-12-18",
+        "effective": "2026-12-18",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+        "summary": "Claude Code 2.1.353 changes which explicitly configured authentication headers are sent to custom proxies.",
+        "test": "Use a mock transport and synthetic values. Pass if authentication failures are visible, the configured origin stays fixed and diagnostic output omits sensitive values."
+      },
+      {
+        "id": "gemini-helium-cyber-allowlist",
+        "product": "Gemini platform API",
+        "published": "2026-12-23",
+        "effective": "2026-12-23",
+        "status": "GA; policy dependent",
+        "priority": "high",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "summary": "Short-term GA through Fairwind allowlist; available on global and us endpoints, with documented US ML processing option, no at-rest residency support, explicit caching, CodeMender, Live or supervised fine-tuning. General global endpoint has no residency guarantee; require specific approved regional contract. No account access or deployment verified.",
+        "test": "Mock allowlist denial, unknown at-rest residency and global endpoint. Pass if restricted task never sends content and unsupported capability returns explicit rejection; synthetic approved US fixture only."
+      },
+      {
+        "id": "grok-build-01-retirement",
+        "product": "Grok API",
+        "published": "2026-11-19",
+        "effective": "2026-11-19",
+        "status": "shutdown",
+        "priority": "high",
+        "url": "https://docs.grok.com/developers/release-notes",
+        "summary": "Official release notes confirm end of service November 19. No direct use established; existing model pin must fail clearly rather than substitute silently.",
+        "test": "Mock retired-model response; pass if no retry loop, no unapproved fallback and deterministic baseline remains."
+      },
+      {
+        "id": "grok-image-quality-alias-retirement",
+        "product": "Grok image API",
+        "published": "2026-11-02",
+        "effective": "2026-11-02",
+        "status": "documented retirement and automatic migration",
+        "priority": "medium",
+        "url": "https://docs.grok.com/developers/release-notes",
+        "summary": "Requests now served by grok-imagine-image-2.0-low at lower price; gRPC response reports replacement ID. Same request compatibility is not quality equivalence; exact visual and cost regression needed.",
+        "test": "Fake old request and new effective model/usage; pass if effective ID and cost recorded and restricted exact-model request rejects mismatch. Use synthetic image benchmark only if approved."
+      },
+      {
+        "id": "openai-image-february10",
+        "product": "OpenAI image API",
+        "published": "2026-11-10",
+        "effective": "2027-02-10",
+        "status": "deprecation milestone",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "Previously announced image-model shutdown. Listed alternatives gpt-image-2.6-sunburst or gpt-image-2.6-flare. Output quality, safety and data policy not assumed equivalent.",
+        "test": "Exact model inventory including config overrides without reading secret values; mock shutdown and replacement output. Pass explicit selection, supported image format, no unapproved fallback."
+      },
+      {
+        "id": "openai-cyber-february1",
+        "product": "OpenAI Cyber API",
+        "published": "2026-11-05",
+        "effective": "2027-02-01",
+        "status": "deprecation milestone",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/deprecations",
+        "summary": "Previously announced preview retirement; replacement is most capable cyber model actually available to approved account. Do not infer approval from catalog.",
+        "test": "Mock absent replacement entitlement; pass no request, no silent downgrade and clear unavailable status."
+      },
+      {
+        "id": "openai-text-models-april1",
+        "product": "OpenAI API",
+        "published": "2026-10-01",
+        "effective": "2027-04-01",
+        "status": "deprecation milestone",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/deprecations?site_locale=en",
+        "summary": "Earlier deprecation notice captured from official register. Vendor lists GPT-6.2 Sol for 5.3-codex and 5.1 and GPT-6 Luna for 5.4-nano. Applies to API IDs, not necessarily CLI availability.",
+        "test": "Check exact API configuration and fine-tuned base model, fake retired model response. Pass no silent replacement; approved migration must pass structured outputs, tool and budget regression."
+      },
+      {
+        "id": "openai-live-realtime-june1",
+        "product": "OpenAI Live and Realtime APIs",
+        "published": "2026-12-01",
+        "effective": "2027-06-01",
+        "status": "deprecation milestone",
+        "priority": "medium",
+        "url": "https://developers.openai.com/api/docs/deprecations?site_locale=en",
+        "summary": "Earlier notice captured; listed replacements gpt-realtime-2.1 and gpt-live-1.1 respectively. Verify exact session model and transport; no deployment match established.",
+        "test": "Mock retired session model and approved replacement negotiation; pass correct transport, event ordering, cancellation and no cross-session audio."
+      },
+      {
+        "id": "github-sarif-processing-webhook",
+        "product": "GitHub code scanning",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "public preview",
+        "priority": "medium",
+        "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
+        "summary": "Public preview distinguishes SARIF upload from completed processing, with analyses API link or sanitized errors. Useful asynchronous verification reference; no direct integration established.",
+        "test": "Fake accepted upload followed by failed or duplicate completion. Pass no readiness before successful correlated completion, signature verification, replay dedup and no repeated effect."
       }
     ]
   }
