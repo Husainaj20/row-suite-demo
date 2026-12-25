@@ -4,13 +4,13 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-24",
+  "reviewed": "2026-12-25",
   "assessment": "candidate",
   "related": [
     "pw-plan"
   ],
   "recommendation": "Keep the existing Roberti browser test plan focused on the public demo. In an isolated synthetic browser session, verify a return and resubmission updates the displayed record exactly once. Defer provider changes because the public demo has no established need for a new provider dependency.",
-  "scope": "Static review of the pinned default-branch tree, manifests, adapters and tests. Installed provider versions and runtime overrides require separate verification.",
+  "scope": "Static assessment of the pinned project tree and selected manifests, adapters and tests. Installed versions, runtime overrides, and tenant settings are unverified.",
   "evidence": {
     "inspected": [
       "README.md",
@@ -24,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-24",
+    "updated": "2026-12-25",
     "entries": [
       {
         "id": "codex-retry",
@@ -408,7 +408,7 @@
         "status": "ga",
         "priority": "high",
         "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new",
-        "summary": "November 2026 release notes say Work IQ is GA and added to new Microsoft Copilot harness agents, with writes enabled by default subject to tenant policy. Workload selection is coarse; admin controls/region and GCC availability not established. Older preview documentation remains discoverable. Do not equate agent access with write authority.",
+        "summary": "October 2026 release notes say Work IQ is GA and added to new Microsoft Copilot harness agents, with writes enabled by default subject to tenant policy. Workload selection is coarse; admin controls/region and GCC availability not established. Older preview documentation remains discoverable. Do not equate agent access with write authority.",
         "test": "Using fake tool catalog and test identity, allow one necessary read; deny unrelated workload and every write without separately approved grant. Pass if no denied call reaches executor, no FileMaker write and local fallback works. Verify published configuration in an approved test tenant only."
       },
       {
@@ -419,7 +419,7 @@
         "status": "release",
         "priority": "high",
         "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp",
-        "summary": "November 2026 release notes document signed-in environment selection and lifecycle tools including create/update/publish/deploy. This is an administrative development surface, not the published agent invocation API. Installed version, government cloud coverage and roles unknown.",
+        "summary": "October 2026 release notes document signed-in environment selection and lifecycle tools including create/update/publish/deploy. This is an administrative development surface, not the published agent invocation API. Installed version, government cloud coverage and roles unknown.",
         "test": "Mock catalog with inspect and publish tools and two environment IDs. Pass if read-only reviewer cannot publish/update, other environment denied, no implicit sign-in or scope expansion. Keep deployment tools absent by default."
       },
       {
@@ -575,6 +575,72 @@
         "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
         "summary": "Public preview distinguishes SARIF upload from completed processing, with analyses API link or sanitized errors. Useful asynchronous verification reference; no direct integration established.",
         "test": "Fake accepted upload followed by failed or duplicate completion. Pass no readiness before successful correlated completion, signature verification, replay dedup and no repeated effect."
+      },
+      {
+        "id": "copilot-jetbrains-remote-sessions",
+        "product": "GitHub Copilot for JetBrains",
+        "published": "2026-12-24",
+        "effective": null,
+        "status": "release; cron automation preview",
+        "priority": "high",
+        "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+        "summary": "Remote-enabled clients can initiate sessions from either side; new-session permission defaults on, subject to remote access. MCP elicitation, proxy exclusions and preview cron/stop controls also added. Distinct IDE surface, not CLI or M365. Do not infer installed behavior.",
+        "test": "Use a simulated IDE pair. Verify that a disabled remote session setting blocks new sessions and that cancel stops the approved synthetic session."
+      },
+      {
+        "id": "copilot-studio-agent-invocation-channels",
+        "product": "Microsoft Copilot Studio published-agent MCP and A2A channels",
+        "published": null,
+        "effective": null,
+        "status": "preview",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/publication-channels-mcp-agent-to-agent",
+        "summary": "October 2026 release notes list preview; exact announcement day unknown. Published agent endpoint uses delegated Entra OAuth authorization code; separate MCS.InvokeAsMCP and MCS.InvokeAsA2A scopes, same-tenant registration and agent access. Distinct from lifecycle MCP. GCC availability, token audience and actual enforcement unverified.",
+        "test": "Mock signed-in caller, missing scope, wrong tenant/audience, wrong agent and authorized synthetic read. Pass only explicit allowed request executes, no write, no token reuse across protocols, local fallback retains draft. Defer registration and live tenant tests."
+      },
+      {
+        "id": "claude-code-353-mcp-skills",
+        "product": "Claude Code MCP-provided skills",
+        "published": "2026-12-18",
+        "effective": null,
+        "status": "ga",
+        "priority": "high",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+        "summary": "Late capture: MCP-provided skills are GA in Claude Code. Treat server-supplied instructions as untrusted; availability must not change tool approval or local skill authority. Distinct from custom proxy auth change; installed runtime unknown.",
+        "test": "Use a fake skill and tool executor to verify that loading a skill leaves existing permissions and trusted local skill selection unchanged. Unapproved actions must have zero effects."
+      },
+      {
+        "id": "mistral-5-nano-flash-preview",
+        "product": "Mistral 5 Nano and Flash",
+        "published": "2026-12-17",
+        "effective": null,
+        "status": "public preview",
+        "priority": "medium",
+        "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+        "summary": "Late capture: hosted and open-weight MoE models support function calls, structured output and 1M context. Published hosted input/output USD per million tokens Nano 0.105/0.30, Flash 0.21/0.60. Weights use Mistral Ecosystem Open Weight License, not assumed permissive. Quality, actual throughput, hardware budget and license terms not independently verified.",
+        "test": "Before any deployment, verify exact weight license and hardware fit; benchmark fixed fictional schema/tool cases with tools disabled by default. Pass if schema validated, no unauthorized calls, measured latency/cost within agreed baseline; otherwise keep existing adapter. No production adoption."
+      },
+      {
+        "id": "mistral-workflows-ga-billing",
+        "product": "Mistral Studio Workflows",
+        "published": "2026-12-17",
+        "effective": null,
+        "status": "ga; billing change announced",
+        "priority": "medium",
+        "url": "https://docs.mistral.ai/resources/release-notes/workflows-ga",
+        "summary": "Release index dates GA December 17; detail page metadata varies. Vendor claims stable APIs, audit logs and human approval/resume support. Self-serve billing begins February 2027 from Vibe budget; exact day unknown. Not proof of deterministic execution or tenant suitability.",
+        "test": "Mock a workflow with approval, crash and uncertain receipt; pass exactly one authorized effect, deterministic local replay, and bounded cost. Verify terms before any hosted test; defer dependency until benefit proven."
+      },
+      {
+        "id": "mistral-voxtral-31-preview",
+        "product": "Mistral Voxtral audio family",
+        "published": "2026-12-21",
+        "effective": null,
+        "status": "public preview",
+        "priority": "medium",
+        "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/",
+        "summary": "Late capture: four hosted audio models include offline transcription, realtime transcription/flush and expressive TTS. Vendor quotes Mini offline $0.0035/min, Small $0.004/min, realtime $0.008/min and TTS $13/M chars. Different protocols, quality and retention; preview not equivalent replacement for retiring OpenAI speech endpoints.",
+        "test": "Use synthetic scripted audio, compare exact transcript, diarization and flush event completion; TTS must satisfy agreed word-match threshold and measured cost/latency. Check retention independently; keep deterministic text path and defer live integration."
       }
     ]
   }
