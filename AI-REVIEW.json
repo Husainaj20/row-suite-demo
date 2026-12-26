@@ -4,7 +4,7 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-25",
+  "reviewed": "2026-12-26",
   "assessment": "candidate",
   "related": [
     "pw-plan"
@@ -24,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-25",
+    "updated": "2026-12-26",
     "entries": [
       {
         "id": "codex-retry",
@@ -641,6 +641,83 @@
         "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/",
         "summary": "Late capture: four hosted audio models include offline transcription, realtime transcription/flush and expressive TTS. Vendor quotes Mini offline $0.0035/min, Small $0.004/min, realtime $0.008/min and TTS $13/M chars. Different protocols, quality and retention; preview not equivalent replacement for retiring OpenAI speech endpoints.",
         "test": "Use synthetic scripted audio, compare exact transcript, diarization and flush event completion; TTS must satisfy agreed word-match threshold and measured cost/latency. Check retention independently; keep deterministic text path and defer live integration."
+      },
+      {
+        "id": "codex-chatgpt-56-sol-terra-retirement",
+        "product": "Codex (ChatGPT-authenticated)",
+        "published": "2026-12-23",
+        "effective": "2026-12-23",
+        "status": "retired for eligible accounts",
+        "priority": "high",
+        "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "summary": "Eligible ChatGPT-authenticated Codex sessions can transition from retired 5.6 Sol or Terra selections at the next message when a supported replacement is available. The OpenAI API has a separate lifecycle.",
+        "test": "Mock a retired chat model, an allowed replacement, and an unavailable replacement. Show the requested and effective choices separately. Reject unsupported transitions without changing access."
+      },
+      {
+        "id": "copilot-studio-embedded-maker-sharing",
+        "product": "Microsoft Copilot Studio",
+        "published": null,
+        "effective": null,
+        "status": "November 2026 release notes; phased enforcement",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+        "summary": "Microsoft documents phased environment controls for sharing or publishing agents with certain embedded maker connections. End-user runtime authorization remains a separate check.",
+        "test": "Use a synthetic tenant fixture to verify that maker sharing confers no runtime access. Pass if only the authorized end-user request succeeds and denied requests have zero side effects."
+      },
+      {
+        "id": "google-genai-python-312-download-auth",
+        "product": "Google Gen AI Python SDK",
+        "published": "2026-12-18",
+        "effective": null,
+        "status": "release",
+        "priority": "medium",
+        "url": "https://github.com/googleapis/python-genai/releases/tag/v3.12.0",
+        "summary": "Late capture: release notes say file downloads using Google Cloud credentials now authenticate; exact endpoint and token behavior require verification. Do not broaden OAuth scopes or forward credentials to unapproved hosts. No direct dependency found in sampled evidence.",
+        "test": "Mock Cloud-authorized download, anonymous download, redirect to unrelated host and denied credential; pass if credentials used only for intended Cloud endpoint, never propagated to unrelated host, denial explicit, and public fixture remains functional. Compare pinned versions locally."
+      },
+      {
+        "id": "elevenlabs-enterprise-workspace-usage",
+        "product": "ElevenLabs enterprise workspace usage API",
+        "published": "2026-12-02",
+        "effective": null,
+        "status": "released; required for enterprise",
+        "priority": "medium",
+        "url": "https://elevenlabs.io/docs/changelog/2026/12/2",
+        "summary": "Late capture: enterprise workspaces must use new usage endpoint; billed quantities and spend bucketed in UTC days, interval multiples of 86400. No separate shutdown date stated. Keep usage isolated per workspace and avoid adding revised totals to prior totals.",
+        "test": "Synthetic two-workspace, two-day and repeated amended responses; pass if UTC bucket boundaries, units and replacement of revised totals are exact, no cross-workspace merge, and invalid interval fails visibly."
+      },
+      {
+        "id": "elevenlabs-dubbing-25-default",
+        "product": "ElevenLabs Dubbing",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "available to all workspaces",
+        "priority": "medium",
+        "url": "https://elevenlabs.io/docs/changelog/2026/12/21",
+        "summary": "ElevenLabs says Dubbing v2.5 is now the default for requests that omit the model ID. The v2 model remains selectable.",
+        "test": "Use synthetic spoken audio to compare an explicit v2 selection and a v2.5 default. Verify the reported version, transcript, timing, and handling of provider errors."
+      },
+      {
+        "id": "gemini-platform-claude-56-partner-entitlement",
+        "product": "Google Gemini platform Model Garden Claude",
+        "published": "2026-12-21",
+        "effective": null,
+        "status": "GA",
+        "priority": "medium",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "summary": "Late capture: both Claude 5.6 models GA on Google-managed Model Garden, Opus fast mode documented. Separate offering terms and project-specific Marketplace entitlement; catalog is not proof of enablement. Google-managed and Anthropic-managed hosting are distinct; do not inherit direct API retention or authorization.",
+        "test": "Mock catalog entry with absent project entitlement and approved project with unknown retention; pass if both denied for restricted workload, only explicitly qualified project/model/endpoint allowed. No actual cloud enablement."
+      },
+      {
+        "id": "gemini-platform-deferred-storage-controls",
+        "product": "Gemini platform Deferred tier",
+        "published": null,
+        "effective": null,
+        "status": "documented controls; rollout date unverified",
+        "priority": "high",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/security-controls",
+        "summary": "Newly captured documentation, not a dated launch: Deferred tier persists turn state on global endpoint, requires store=true, rejects store=false or organization disableAPIStorage policy with 400; stateless ZDR, DoD IL5 and ITAR unsupported; external MCP tools barred inside VPC-SC perimeter. Independent entitlement and residency checks required. No runtime use established.",
+        "test": "Mock ZDR-required workload, regional-only workload, storage-disabled project and permissible synthetic workload. Pass if first three are rejected before provider dispatch and no external MCP call inside perimeter; an allowed request never widens permissions. Vendor 400 contract separately test only in approved sandbox."
       }
     ]
   }
