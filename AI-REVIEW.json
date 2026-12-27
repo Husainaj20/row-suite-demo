@@ -4,7 +4,7 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-26",
+  "reviewed": "2026-12-27",
   "assessment": "candidate",
   "related": [
     "pw-plan"
@@ -24,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-26",
+    "updated": "2026-12-27",
     "entries": [
       {
         "id": "codex-retry",
@@ -718,6 +718,50 @@
         "url": "https://docs.cloud.google.com/gemini/platform/models/security-controls",
         "summary": "Newly captured documentation, not a dated launch: Deferred tier persists turn state on global endpoint, requires store=true, rejects store=false or organization disableAPIStorage policy with 400; stateless ZDR, DoD IL5 and ITAR unsupported; external MCP tools barred inside VPC-SC perimeter. Independent entitlement and residency checks required. No runtime use established.",
         "test": "Mock ZDR-required workload, regional-only workload, storage-disabled project and permissible synthetic workload. Pass if first three are rejected before provider dispatch and no external MCP call inside perimeter; an allowed request never widens permissions. Vendor 400 contract separately test only in approved sandbox."
+      },
+      {
+        "id": "copilot-programmatic-tool-calling-preview",
+        "product": "GitHub Copilot programmatic tool calling",
+        "published": "2026-12-10",
+        "effective": "2026-12-10",
+        "status": "public preview; opt-in; off by default",
+        "priority": "high",
+        "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "summary": "GitHub announced opt-in programmatic tool calling on December 10, 2026. Its published SDK minimum is 2.0.11. The feature is off by default during preview and existing tool permissions still apply.",
+        "test": "Use a fake session that attempts tool dispatch. Pass if a normal proposal succeeds, every disallowed tool attempt has zero effects, and a provider reply that attempts a tool is rejected."
+      },
+      {
+        "id": "deepseek-search-image-modes",
+        "product": "DeepSeek Search API",
+        "published": "2026-12-25",
+        "effective": "2026-12-25",
+        "status": "released; documented",
+        "priority": "medium",
+        "url": "https://api-docs.deepseek.com/updates/",
+        "summary": "The DeepSeek Search API added text-to-image and image-to-image search on December 25, 2026. It returns imagery and text at the same rate as text search.",
+        "test": "Use synthetic image metadata and a mock transport. Pass if an unauthorized image is never sent, results remain inert, and retry and billing counters behave as expected."
+      },
+      {
+        "id": "copilot-studio-memory-account-boundary",
+        "product": "Copilot Studio Microsoft Copilot harness memory",
+        "published": null,
+        "effective": null,
+        "status": "November 2026 release index GA rolling out; documentation updated 2026-12-22",
+        "priority": "high",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview",
+        "summary": "Microsoft documents account-separated agent memory for user-account sessions and shared memory for an agent with its own account. Memory does not confer permissions.",
+        "test": "Use synthetic accounts and a mock stored preference. Pass if the second account cannot see the first account's memory and authorization still rejects an unapproved action."
+      },
+      {
+        "id": "reproboundary-execution-verification",
+        "product": "ReproBoundary research benchmark",
+        "published": "2026-12-02",
+        "effective": null,
+        "status": "research preprint; author-reported evaluation",
+        "priority": "medium",
+        "url": "https://arxiv.org/abs/2612.03381",
+        "summary": "The December 2, 2026 ReproBoundary preprint checks required execution stages and recomputes reported metrics from submitted outputs with a fixed evaluator.",
+        "test": "Use a local synthetic acceptance fixture with a fixed verifier. Accept only a complete, independently verifiable result. Reject an incomplete receipt or a result with a mismatched metric."
       }
     ]
   }
