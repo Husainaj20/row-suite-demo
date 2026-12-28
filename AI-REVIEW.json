@@ -4,7 +4,7 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-27",
+  "reviewed": "2026-12-28",
   "assessment": "candidate",
   "related": [
     "pw-plan"
@@ -24,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "entries": [
       {
         "id": "codex-retry",
@@ -762,6 +762,39 @@
         "url": "https://arxiv.org/abs/2612.03381",
         "summary": "The December 2, 2026 ReproBoundary preprint checks required execution stages and recomputes reported metrics from submitted outputs with a fixed evaluator.",
         "test": "Use a local synthetic acceptance fixture with a fixed verifier. Accept only a complete, independently verifiable result. Reject an incomplete receipt or a result with a mismatched metric."
+      },
+      {
+        "id": "gemini-managed-agent-environment-migration",
+        "product": "Gemini API managed agents",
+        "published": "2026-12-22",
+        "effective": "2027-01-15",
+        "status": "beta API; deprecation removal scheduled",
+        "priority": "high",
+        "url": "https://aistudio.google.com/docs/custom-agents#migrating-from-base-environment",
+        "summary": "Google schedules removal of the beta agents API base_environment field for January 15, 2027. It documents persistent environments for stateful agents and reusable templates for separately instantiated agents.",
+        "test": "Use two synthetic callers and a mock transport. Verify an unsupported configuration fails clearly and isolated agent instances do not reuse state. Keep the existing local fallback."
+      },
+      {
+        "id": "gemini-platform-request-id-header",
+        "product": "Gemini Enterprise Agent Platform generateContent",
+        "published": "2026-12-26",
+        "effective": null,
+        "status": "GA",
+        "priority": "medium",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "summary": "Google made the request ID header generally available on December 26, 2026 for supported backend responses and streaming errors before the first chunk. Stream chunks carry the response ID separately.",
+        "test": "Use mock complete, early-error and interrupted streams. Correlate the opaque ID where supplied. Missing IDs must remain unknown and an ID alone must not mark the operation complete."
+      },
+      {
+        "id": "github-secret-scanning-anthropic-baseten",
+        "product": "GitHub Secret Protection secret scanning",
+        "published": "2026-12-26",
+        "effective": null,
+        "status": "released improvement; entitlement dependent",
+        "priority": "high",
+        "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+        "summary": "GitHub announced additional Anthropic and Baseten secret scanning detectors on December 26, 2026. Repository availability depends on GitHub's product and protection settings.",
+        "test": "Use a synthetic alert record to check that an alert can be triaged without displaying its value. Keep unknown entitlement explicit. Do not use real credentials or alter settings."
       }
     ]
   }
