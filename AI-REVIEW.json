@@ -4,7 +4,7 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-28",
+  "reviewed": "2026-12-29",
   "assessment": "candidate",
   "related": [
     "pw-plan"
@@ -24,7 +24,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "entries": [
       {
         "id": "codex-retry",
@@ -795,6 +795,61 @@
         "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
         "summary": "GitHub announced additional Anthropic and Baseten secret scanning detectors on December 26, 2026. Repository availability depends on GitHub's product and protection settings.",
         "test": "Use a synthetic alert record to check that an alert can be triaged without displaying its value. Keep unknown entitlement explicit. Do not use real credentials or alter settings."
+      },
+      {
+        "id": "gemini-argon-carbon-automatic-routing",
+        "product": "Gemini Developer API Gemini 4 Argon",
+        "published": "2026-12-01",
+        "effective": "2026-12-15",
+        "status": "documented retirement and automatic migration",
+        "priority": "high",
+        "url": "https://aistudio.google.com/docs/changelog#12-15-2026",
+        "summary": "Google documents the Gemini 4 Argon retirement and routing of eligible API requests to Carbon at Carbon rates from December 15, 2026. Carbon can use more thinking tokens on complex prompts.",
+        "test": "Use a mocked transport with an original model selection, returned replacement identity and absent identity. Report the effective model only when supplied. Check schema, total token budget and timeout."
+      },
+      {
+        "id": "gemini-25-automatic-routing-december1",
+        "product": "Gemini Developer API Gemini 2.5 Pro and Flash",
+        "published": "2026-12-01",
+        "effective": "2026-12-01",
+        "status": "documented retirement and automatic migration",
+        "priority": "high",
+        "url": "https://aistudio.google.com/docs/changelog#12-01-2026",
+        "summary": "From December 1, 2026, Google documents API routing from Gemini 2.5 Pro to 3.8 Flash and from 2.5 Flash to 3.5 Flash-Lite at replacement pricing. Gemini 2.5 Flash-Lite has a separate lifecycle.",
+        "test": "Use synthetic replies for the two exact retiring IDs and a Flash-Lite control. Only the two retiring IDs should be flagged. Preserve the requested choice separately from provider-confirmed effective identity."
+      },
+      {
+        "id": "google-genai-python-38-retry-529",
+        "product": "Google Gen AI Python SDK",
+        "published": "2026-12-08",
+        "effective": null,
+        "status": "release; server readiness announced after Jan 15 2027",
+        "priority": "medium",
+        "url": "https://github.com/googleapis/python-genai/releases/tag/v3.8.0",
+        "summary": "Google Gen AI Python SDK v3.8.0 lists default retries for HTTP 529 and continued retries for 429. Its release notes place feature readiness after January 15, 2027.",
+        "test": "Use a fake transport to check the overall attempt and time limits, including existing SDK retries. Ensure the test fails if either budget is exceeded or one authorized action repeats."
+      },
+      {
+        "id": "google-genai-sdk-sensitive-repr-redaction",
+        "product": "Google Gen AI SDK generated representations",
+        "published": "2026-12-09",
+        "effective": null,
+        "status": "release",
+        "priority": "medium",
+        "url": "https://github.com/googleapis/python-genai/releases/tag/v3.9.0",
+        "summary": "The Google Gen AI SDK release notes report sensitive-field omission in Python and Java string representations. Other serialization and diagnostic paths require separate verification.",
+        "test": "With an inert fixture and no real account data, verify that diagnostics preserve useful status while omitting marked private fields."
+      },
+      {
+        "id": "ollama-04026-tool-stream-compatibility",
+        "product": "Ollama local inference and OpenAI-compatible endpoints",
+        "published": "2026-12-24",
+        "effective": null,
+        "status": "release",
+        "priority": "medium",
+        "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+        "summary": "Ollama v0.40.26 reports updates to tool calling, prompt caching after reply edits, and OpenAI-compatible Responses streaming.",
+        "test": "With two mocked sessions, verify separate session state, expected assembled output, cancellation and a single effect for each authorized action."
       }
     ]
   }
