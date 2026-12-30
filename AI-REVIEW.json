@@ -3,20 +3,21 @@
   "managed_by": "ai-feed-v1",
   "repository_id": "1500277300",
   "source_branch": "main",
-  "source_sha": "4827130f6ea6b5878cc6d823b77f7113aefd8267",
-  "reviewed": "2026-12-29",
+  "source_sha": "d2e3f5ba30c7d2b0a97a02b456dbe3928df02c57",
+  "reviewed": "2026-12-30",
   "assessment": "candidate",
   "related": [
     "pw-plan"
   ],
-  "recommendation": "Keep the existing Roberti browser test plan focused on the public demo. In an isolated synthetic browser session, verify a return and resubmission updates the displayed record exactly once. Defer provider changes because the public demo has no established need for a new provider dependency.",
+  "recommendation": "Keep the existing Roberti browser test plan focused on the public demo. In an isolated synthetic browser session, verify a return and resubmission updates the displayed record exactly once. Defer provider changes because the public demo has no established need for a new provider dependency.\n\nThe latest public revision refreshes the static demo bundle and sample paths. The inspected entry page still loads local assets. Keep the existing fictional browser regression for stale and overlapping local updates. A useful additional assertion is that a refreshed page retains the latest accepted local revision without sending requests outside the demo origin. No change to provider routing is supported by the sampled public files. Roll back any optional test fixture that changes the demo bundle or its normal loading behavior.",
   "scope": "Static assessment of the pinned project tree and selected manifests, adapters and tests. Installed versions, runtime overrides, and tenant settings are unverified.",
   "evidence": {
     "inspected": [
       "README.md",
       "site/examples/roberti/controller.js",
       "site/examples/roberti/preview/testing/testing.js",
-      "site/examples/roberti/asset-manifest.txt"
+      "site/examples/roberti/asset-manifest.txt",
+      "site/index.html"
     ],
     "signals": [],
     "entry": "site/examples/airspace/index.html",
@@ -24,7 +25,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-29",
+    "updated": "2026-12-30",
     "entries": [
       {
         "id": "codex-retry",
@@ -850,6 +851,61 @@
         "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
         "summary": "Ollama v0.40.26 reports updates to tool calling, prompt caching after reply edits, and OpenAI-compatible Responses streaming.",
         "test": "With two mocked sessions, verify separate session state, expected assembled output, cancellation and a single effect for each authorized action."
+      },
+      {
+        "id": "litellm-11160-stream-cost-map",
+        "product": "LiteLLM release and public model pricing map",
+        "published": "2026-12-29",
+        "effective": null,
+        "status": "release",
+        "priority": "medium",
+        "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0",
+        "summary": "LiteLLM v1.116.0 includes changes to stream handling, timeouts and model-price metadata.",
+        "test": "For a price-table consumer use synthetic priced, expired and unmatched rows. Verify the usage count stays constant and unsupported rates are shown as unknown rather than zero cost."
+      },
+      {
+        "id": "together-project-billing-scope",
+        "product": "Together AI billing usage API",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "release",
+        "priority": "high",
+        "url": "https://docs.together.ai/docs/changelog",
+        "summary": "Together's December changelog distinguishes project-scoped billing usage from organization-wide usage, which also includes unallocated charges.",
+        "test": "Use two synthetic projects and an unallocated charge in a local fixture. Verify project summaries remain separate and the organization total counts the unallocated charge once."
+      },
+      {
+        "id": "together-training-files-idle-retention",
+        "product": "Together AI fine-tuning and calibration files",
+        "published": "2026-12-28",
+        "effective": "2026-12-28",
+        "status": "release",
+        "priority": "medium",
+        "url": "https://docs.together.ai/docs/changelog",
+        "summary": "Together documents deletion of unused fine-tuning and calibration file contents after 90 days. The file record remains and a new upload receives a new ID.",
+        "test": "With synthetic metadata, distinguish a retained file record from readable content. A new ID must not be treated as the original file."
+      },
+      {
+        "id": "github-copilot-review-org-billing-default",
+        "product": "GitHub Copilot code review Business/Enterprise",
+        "published": "2026-11-25",
+        "effective": "2026-12-30",
+        "status": "release",
+        "priority": "medium",
+        "url": "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+        "summary": "From December 30, 2026, eligible Copilot Business or Enterprise accounts without a saved billing choice default to repository-owning organization billing for licensed members' code reviews. GitHub documents exceptions.",
+        "test": "Use fictional billing cases to verify an explicit choice takes precedence and unknown eligibility remains unknown. Defer any billing change until the account administrator confirms applicability."
+      },
+      {
+        "id": "claude-opus-56-message-migration",
+        "product": "Claude Opus 5.6 Messages API migration",
+        "published": "2026-12-21",
+        "effective": "2026-12-21",
+        "status": "release",
+        "priority": "high",
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "summary": "Anthropic's Opus 5.6 migration guide describes differences in Messages API conversation handling and thinking summaries. Managed Agents and Claude Code have separate interfaces.",
+        "test": "Use a mock Messages response with a delayed summary and a stable conversation history. Verify a partial stream is not a completed answer and the requested model remains explicit."
       }
     ]
   }
