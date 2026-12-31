@@ -4,7 +4,7 @@
   "repository_id": "1500277300",
   "source_branch": "main",
   "source_sha": "d2e3f5ba30c7d2b0a97a02b456dbe3928df02c57",
-  "reviewed": "2026-12-30",
+  "reviewed": "2026-12-31",
   "assessment": "candidate",
   "related": [
     "pw-plan"
@@ -25,7 +25,7 @@
   },
   "rollback": "Run proposed checks in isolation. Discard the experiment if the existing baseline regresses, access expands or the expected benefit is absent.",
   "feed": {
-    "updated": "2026-12-30",
+    "updated": "2026-12-31",
     "entries": [
       {
         "id": "codex-retry",
@@ -906,6 +906,61 @@
         "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
         "summary": "Anthropic's Opus 5.6 migration guide describes differences in Messages API conversation handling and thinking summaries. Managed Agents and Claude Code have separate interfaces.",
         "test": "Use a mock Messages response with a delayed summary and a stable conversation history. Verify a partial stream is not a completed answer and the requested model remains explicit."
+      },
+      {
+        "id": "openai-node-783-models-routing",
+        "product": "OpenAI Node SDK",
+        "published": "2026-12-30",
+        "effective": "2026-12-30",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/openai/openai-node/releases/tag/v7.83.0",
+        "summary": "OpenAI Node SDK v7.83.0 adds cursor pagination for Models. Model-list request destination overrides use the request options argument. A client-level base URL remains supported.",
+        "test": "If an adapter lists models, use two synthetic pages and verify each model appears once and requests go only to the configured destination. For a structured Responses adapter, recheck response validation on upgrade."
+      },
+      {
+        "id": "openai-python-377-pagination",
+        "product": "OpenAI Python SDK",
+        "published": "2026-12-30",
+        "effective": "2026-12-30",
+        "status": "release",
+        "priority": "medium",
+        "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+        "summary": "OpenAI Python SDK v3.77.0 adds model-list cursors. The default next-page information call retains its prior behavior. The release also changes typing for an optional Responses video field.",
+        "test": "With a mock transport, check whether iteration retrieves both pages and whether an unused optional field is omitted. Test against the pinned SDK before changing it."
+      },
+      {
+        "id": "llamacpp-130-persistent-cache-boundary",
+        "product": "llama.cpp / ggml",
+        "published": "2026-12-31",
+        "effective": "2026-12-31",
+        "status": "release",
+        "priority": "high",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+        "summary": "llama.cpp v1.3.0 adds persistent prompt caching and server cache controls. Local operation can still persist prompts.",
+        "test": "With synthetic sessions in a disposable offline fixture, verify the configured retention behavior and that one session cannot receive the other's data."
+      },
+      {
+        "id": "github-ai-scan-weekly-preview",
+        "product": "GitHub Code Security AI Scan",
+        "published": "2026-12-16",
+        "effective": null,
+        "status": "public preview",
+        "priority": "medium",
+        "url": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+        "summary": "On December 16, 2026 GitHub announced weekly default-branch AI Scan scheduling in preview for GitHub Team and Enterprise Cloud.",
+        "test": "Use a mock schedule and an already-running job to verify duplicate work is not scheduled. Keep unknown eligibility explicit. Do not enable the scan."
+      },
+      {
+        "id": "anthropic-rd-task-automation-study",
+        "product": "Anthropic internal R&D automation research",
+        "published": "2026-12-21",
+        "effective": null,
+        "status": "research",
+        "priority": "medium",
+        "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+        "summary": "Anthropic's internal observational study reports more high-level agent automation in analysis and building than in deciding what work to do. The study uses internal work samples and does not establish outcomes for other projects.",
+        "test": "Use fictional review cases to confirm that an agent's completion claim alone cannot satisfy independent checks or replace a required human decision."
       }
     ]
   }
